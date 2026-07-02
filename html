@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>推奨精液チェッカー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #EEF1EA;
+    --bg-deep: #E3E7DC;
+    --ink: #1C231D;
+    --ink-soft: #5B6459;
+    --card: #FFFFFF;
+    --line: #D8DECB;
+    --pasture: #2F5D45;
+    --pasture-deep: #23472F;
+    --tag: #E0A62E;
+    --tag-deep: #B9821A;
+    --beef: #B5502D;
+    --beef-bg: #F7E7DD;
+    --danger: #A8402B;
+    --radius: 18px;
+    --shadow: 0 1px 2px rgba(28,35,29,0.06), 0 8px 20px -12px rgba(28,35,29,0.25);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background: var(--bg);
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(47,93,69,0.06), transparent 40%),
+      radial-gradient(circle at 90% 92%, rgba(224,166,46,0.08), transparent 45%);
+    color: var(--ink);
+    font-family: 'Noto Sans JP', sans-serif;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap{
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 20px 16px 56px;
+  }
+  header.app-head{
+    display:flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 2px 22px;
+  }
+  .mark{
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(155deg, var(--pasture), var(--pasture-deep));
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+    box-shadow: var(--shadow);
+  }
+  .mark svg{width:22px;height:22px;}
+  .head-text .eyebrow{
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--pasture-deep);
+    font-weight: 700;
+    margin: 0 0 2px;
+  }
+  .head-text h1{
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    margin: 0;
+    letter-spacing: 0.01em;
+  }
+
+  .search-card{
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 18px 16px 16px;
+    border: 1px solid var(--line);
+  }
+  .search-label{
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin: 0 0 8px;
+    letter-spacing: 0.03em;
+  }
+  .search-row{
+    display:flex;
+    gap: 8px;
+  }
+  .id-input-shell{
+    position:relative;
+    flex: 1;
+  }
+  #idInput{
+    width:100%;
+    font-family:'Zen Kaku Gothic New', sans-serif;
+    font-weight: 700;
+    font-size: 26px;
+    letter-spacing: 0.06em;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    outline: none;
+    transition: border-color .15s ease, background .15s ease;
+  }
+  #idInput:focus{
+    border-color: var(--pasture);
+    background: #fff;
+  }
+  #idInput::placeholder{
+    color: #A9B39B;
+    font-weight: 500;
+    font-size: 20px;
+  }
+  #searchBtn{
+    flex-shrink:0;
+    width: 56px;
+    border: none;
+    border-radius: 12px;
+    background: var(--pasture);
+    color: #fff;
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition: background .15s ease, transform .1s ease;
+  }
+  #searchBtn:active{ transform: scale(0.94); }
+  #searchBtn:hover{ background: var(--pasture-deep); }
+  #searchBtn svg{ width:22px; height:22px; }
+
+  .suggest-list{
+    margin-top: 10px;
+    display:flex;
+    flex-wrap:wrap;
+    gap: 6px;
+  }
+  .suggest-chip{
+    font-family:'Zen Kaku Gothic New', sans-serif;
+    font-size: 14px;
+    font-weight:700;
+    background: var(--bg-deep);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor:pointer;
+  }
+  .suggest-chip:hover{ background: var(--pasture); color:#fff; border-color: var(--pasture); }
+
+  .recent-block{
+    margin-top: 18px;
+  }
+  .recent-title{
+    font-size: 11px;
+    font-weight:700;
+    color: var(--ink-soft);
+    letter-spacing:0.06em;
+    margin: 0 0 8px;
+  }
+  .recent-row{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+  .recent-chip{
+    font-family:'Zen Kaku Gothic New', sans-serif;
+    font-weight:700;
+    font-size: 14px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    cursor:pointer;
+    box-shadow: 0 1px 2px rgba(28,35,29,0.05);
+  }
+  .recent-chip:hover{ border-color: var(--pasture); }
+
+  /* result */
+  #resultZone{ margin-top: 22px; }
+
+  .empty-state{
+    text-align:center;
+    padding: 36px 20px;
+    color: var(--ink-soft);
+  }
+  .empty-state svg{ width:52px; height:52px; opacity:0.35; margin-bottom: 10px; }
+  .empty-state p{ margin:0; font-size:13px; line-height:1.7; }
+
+  .notfound{
+    background: #fff;
+    border: 1px dashed var(--danger);
+    border-radius: var(--radius);
+    padding: 22px 18px;
+    text-align:center;
+    color: var(--danger);
+  }
+  .notfound strong{ display:block; font-size:16px; margin-bottom:4px; font-family:'Zen Kaku Gothic New', sans-serif; }
+  .notfound span{ font-size:12.5px; color: var(--ink-soft); }
+
+  .variant-picker{
+    display:flex;
+    gap:8px;
+    margin-bottom: 14px;
+  }
+  .variant-btn{
+    flex:1;
+    font-family:'Zen Kaku Gothic New', sans-serif;
+    font-weight:700;
+    font-size:13px;
+    padding: 10px 8px;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink-soft);
+    cursor:pointer;
+  }
+  .variant-btn.active{
+    border-color: var(--pasture);
+    background: var(--pasture);
+    color:#fff;
+  }
+
+  .result-card{
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    animation: rise .28s ease;
+  }
+  @keyframes rise{
+    from{ opacity:0; transform: translateY(8px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+
+  .eartag-band{
+    background: linear-gradient(155deg, var(--pasture) 0%, var(--pasture-deep) 100%);
+    padding: 22px 18px 26px;
+    position: relative;
+  }
+  .eartag{
+    background: linear-gradient(160deg, #F3C24F, var(--tag));
+    border-radius: 14px;
+    padding: 14px 18px 16px;
+    position: relative;
+    box-shadow: 0 6px 16px -6px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.4);
+    max-width: 260px;
+    margin: 0 auto;
+  }
+  .eartag::before{
+    content:"";
+    position:absolute;
+    top: -7px; left: 50%;
+    transform: translateX(-50%);
+    width: 14px; height:14px;
+    border-radius: 50%;
+    background: var(--tag-deep);
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.35);
+  }
+  .eartag-label{
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--tag-deep);
+    letter-spacing: 0.1em;
+    text-align:center;
+    margin: 0 0 2px;
+  }
+  .eartag-id{
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-weight: 900;
+    font-size: 40px;
+    text-align:center;
+    color: #4A3105;
+    letter-spacing: 0.03em;
+    line-height:1.1;
+  }
+  .eartag-variant{
+    text-align:center;
+    font-size:11px;
+    font-weight:700;
+    color: var(--tag-deep);
+    margin-top:2px;
+  }
+
+  .stat-row{
+    display:flex;
+    justify-content:center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .stat-pill{
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 10px;
+    padding: 7px 14px;
+    text-align:center;
+    color:#fff;
+  }
+  .stat-pill .v{ font-family:'Zen Kaku Gothic New', sans-serif; font-weight:900; font-size:17px; line-height:1.2; }
+  .stat-pill .l{ font-size:9.5px; letter-spacing:0.05em; opacity:0.85; margin-top:1px; }
+
+  .body-content{ padding: 18px 18px 20px; }
+
+  .section-title{
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    letter-spacing: 0.04em;
+    margin: 0 0 10px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .section-title .num{
+    display:inline-flex;
+    align-items:center; justify-content:center;
+    width:16px;height:16px;
+    border-radius:50%;
+    background: var(--pasture);
+    color:#fff;
+    font-size:10px;
+    font-weight:900;
+  }
+
+  .rec-list{
+    display:flex;
+    flex-direction:column;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .rec-item{
+    display:flex;
+    align-items:center;
+    gap: 12px;
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+  }
+  .rec-item.beef{
+    background: var(--beef-bg);
+    border-color: #E3B79B;
+  }
+  .rec-rank{
+    font-family:'Zen Kaku Gothic New', sans-serif;
+    font-weight:900;
+    font-size: 15px;
+    width: 26px; height:26px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background: var(--pasture);
+    color:#fff;
+    flex-shrink:0;
+  }
+  .rec-item:nth-child(2) .rec-rank{ background:#5C7A63; }
+  .rec-item:nth-child(3) .rec-rank{ background:#8A9A82; }
+  .rec-item.beef .rec-rank{ background: var(--beef); }
+  .rec-main{ flex:1; min-width:0; }
+  .rec-code{
+    font-family:'Zen Kaku Gothic New', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.02em;
+  }
+  .rec-code.beef-label{ color: var(--beef); }
+  .rec-sub{
+    font-size: 10.5px;
+    color: var(--ink-soft);
+    margin-top:1px;
+  }
+
+  .rank-block{
+    border-top: 1px dashed var(--line);
+    padding-top: 16px;
+  }
+  .rank-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    margin-bottom: 8px;
+  }
+  .rank-head .rk-num{
+    font-family:'Zen Kaku Gothic New', sans-serif;
+    font-weight:900;
+    font-size: 22px;
+    color: var(--pasture-deep);
+  }
+  .rank-head .rk-total{
+    font-size: 11.5px;
+    color: var(--ink-soft);
+  }
+  .rank-bar-shell{
+    height: 8px;
+    border-radius: 999px;
+    background: var(--bg-deep);
+    overflow:hidden;
+  }
+  .rank-bar-fill{
+    height:100%;
+    border-radius:999px;
+    background: linear-gradient(90deg, var(--tag), var(--pasture));
+  }
+
+  footer.foot{
+    text-align:center;
+    margin-top: 26px;
+    font-size: 10.5px;
+    color: var(--ink-soft);
+    opacity: 0.75;
+  }
+
+  /* update panel */
+  .update-card{
+    margin-top: 16px;
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .update-toggle{
+    width:100%;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding: 13px 16px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    text-align:left;
+  }
+  .update-toggle svg{ width:18px;height:18px; color: var(--pasture-deep); flex-shrink:0; }
+  .update-toggle .ut-text{ flex:1; }
+  .update-toggle .ut-title{ font-size:12.5px; font-weight:700; color:var(--ink); }
+  .update-toggle .ut-sub{ font-size:10.5px; color:var(--ink-soft); margin-top:1px; }
+  .update-toggle .chev{ transition: transform .2s ease; color: var(--ink-soft); }
+  .update-toggle .chev.open{ transform: rotate(180deg); }
+
+  .update-body{
+    padding: 0 16px 16px;
+    border-top: 1px solid var(--line);
+    display:none;
+  }
+  .update-body.open{ display:block; padding-top:14px; }
+  .update-note{
+    font-size: 11px;
+    line-height:1.7;
+    color: var(--ink-soft);
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 0 0 12px;
+  }
+  .file-drop{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1.5px dashed var(--line);
+    background: var(--bg);
+    color: var(--pasture-deep);
+    font-weight:700;
+    font-size: 13px;
+    cursor:pointer;
+  }
+  .file-drop:hover{ border-color: var(--pasture); }
+  .file-drop svg{ width:17px;height:17px; }
+  #csvFileInput{ display:none; }
+  .update-status{
+    margin-top: 10px;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    text-align:center;
+    min-height: 16px;
+  }
+  .update-status.ok{ color: var(--pasture-deep); font-weight:700; }
+  .update-status.err{ color: var(--danger); font-weight:700; }
+
+  /* beef threshold panel */
+  .thresh-card{
+    margin-top: 12px;
+    background: var(--card);
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .thresh-body{
+    padding: 0 16px 16px;
+    border-top: 1px solid var(--line);
+    display:none;
+  }
+  .thresh-body.open{ display:block; padding-top:14px; }
+  .thresh-note{
+    font-size: 11px;
+    line-height:1.7;
+    color: var(--ink-soft);
+    background: var(--beef-bg);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 0 0 14px;
+  }
+  .thresh-row{
+    display:flex;
+    align-items:center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .thresh-row:last-of-type{ margin-bottom: 4px; }
+  .thresh-tag{
+    flex-shrink:0;
+    width: 74px;
+    font-size: 11.5px;
+    font-weight:700;
+    color: var(--ink);
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 6px 8px;
+    text-align:center;
+    line-height:1.35;
+  }
+  .thresh-inline{
+    flex:1;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+  .thresh-input{
+    width: 64px;
+    font-family:'Zen Kaku Gothic New', sans-serif;
+    font-weight:700;
+    font-size: 16px;
+    text-align:center;
+    padding: 8px 4px;
+    border-radius: 9px;
+    border: 1.5px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    outline:none;
+  }
+  .thresh-input:focus{ border-color: var(--beef); background:#fff; }
+  .thresh-save-note{
+    font-size: 10.5px;
+    color: var(--ink-soft);
+    text-align:center;
+    margin-top: 8px;
+    min-height: 14px;
+  }
+  .thresh-save-note.ok{ color: var(--pasture-deep); font-weight:700; }
+
+  @media (prefers-reduced-motion: reduce){
+    .result-card{ animation: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="app-head">
+    <div class="mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 10c0-3 2-5 4-5s3 1.5 4 1.5S14 5 16 5s4 2 4 5c0 4-3 8-8 10-5-2-8-6-8-10Z"/>
+        <circle cx="9" cy="10" r="1" fill="#fff" stroke="none"/>
+        <circle cx="15" cy="10" r="1" fill="#fff" stroke="none"/>
+      </svg>
+    </div>
+    <div class="head-text">
+      <p class="eyebrow">牛群精液選択サポート</p>
+      <h1>推奨精液チェッカー</h1>
+    </div>
+  </header>
+
+  <div class="search-card">
+    <p class="search-label">牛番号を入力</p>
+    <div class="search-row">
+      <div class="id-input-shell">
+        <input id="idInput" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="例: 5242" maxlength="6" autocomplete="off">
+      </div>
+      <button id="searchBtn" aria-label="検索">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </button>
+    </div>
+    <div id="suggestList" class="suggest-list"></div>
+  </div>
+
+  <div class="recent-block" id="recentBlock" style="display:none;">
+    <p class="recent-title">最近チェックした牛</p>
+    <div class="recent-row" id="recentRow"></div>
+  </div>
+
+  <div id="resultZone">
+    <div class="empty-state">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <p>牛番号を入力すると、産次・推奨精液（第一〜第三）・農場内ランキングが表示されます。</p>
+    </div>
+  </div>
+
+  <div class="update-card">
+    <button class="update-toggle" id="updateToggle">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+      <span class="ut-text">
+        <span class="ut-title">CSVデータを更新</span>
+        <span class="ut-sub" id="updateSub">最終更新: 初期データ（807頭）</span>
+      </span>
+      <svg class="chev" id="chevIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="update-body" id="updateBody">
+      <p class="update-note">最新の「精液選択App.csv」を選択すると、牛番号・産次・推奨精液・ランキングが全て入れ替わります。更新内容はスタッフ全員のアプリに共有されます。</p>
+      <label class="file-drop" for="csvFileInput">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><polyline points="7 8 12 3 17 8"/><path d="M5 21h14"/></svg>
+        CSVファイルを選択
+      </label>
+      <input type="file" id="csvFileInput" accept=".csv,text/csv">
+      <p class="update-status" id="updateStatus"></p>
+    </div>
+  </div>
+
+  <div class="thresh-card">
+    <button class="update-toggle" id="threshToggle">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M3 6h18M3 18h18"/><circle cx="9" cy="6" r="1.6" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="7" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg>
+      <span class="ut-text">
+        <span class="ut-title">肉用精液の判定基準</span>
+        <span class="ut-sub" id="threshSub">未設定</span>
+      </span>
+      <svg class="chev" id="threshChevIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="thresh-body" id="threshBody">
+      <p class="thresh-note">農場内ランキングがここで指定した数字以下の牛は、第一推奨を自動で「肉用精液」に切り替えて表示します。経産牛と未経産牛で別々に設定できます。設定はスタッフ全員に共有されます。</p>
+      <div class="thresh-row">
+        <span class="thresh-tag">経産牛<br>(産次1以上)</span>
+        <div class="thresh-inline">ランキング<input type="number" min="1" class="thresh-input" id="threshParous" placeholder="例:20"> 以下</div>
+      </div>
+      <div class="thresh-row">
+        <span class="thresh-tag">未経産牛<br>(産次0)</span>
+        <div class="thresh-inline">ランキング<input type="number" min="1" class="thresh-input" id="threshNulliparous" placeholder="例:60"> 以下</div>
+      </div>
+      <p class="thresh-save-note" id="threshSaveNote"></p>
+    </div>
+  </div>
+
+  <footer class="foot">全 <span id="footTotal">807</span> 頭のデータを収録　/　<span id="footFilename">260702MW_精液選択App.csv</span></footer>
+</div>
+
+<script>
+const CATTLE_DATA = [{"id": "1008", "variant": null, "birth": "10/10/2023", "parity": 1, "rec1": "肉用", "rec2": "007H17338", "rec3": "200H12340", "rank": "R13", "rankNum": 13}, {"id": "1040", "variant": null, "birth": "12/25/2023", "parity": 1, "rec1": "肉用", "rec2": "200H12340", "rec3": "014H15831", "rank": "R11", "rankNum": 11}, {"id": "1042", "variant": null, "birth": "9/5/2019", "parity": 4, "rec1": "肉用", "rec2": "200H12340", "rec3": "014H15831", "rank": "R1", "rankNum": 1}, {"id": "1124", "variant": null, "birth": "11/28/2023", "parity": 1, "rec1": "肉用", "rec2": "200H12340", "rec3": "014H15831", "rank": "R1", "rankNum": 1}, {"id": "1131", "variant": null, "birth": "12/26/2023", "parity": 1, "rec1": "肉用", "rec2": "200H12340", "rec3": "014H15831", "rank": "R2", "rankNum": 2}, {"id": "1163", "variant": null, "birth": "10/13/2023", "parity": 1, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R6", "rankNum": 6}, {"id": "1167", "variant": null, "birth": "11/21/2023", "parity": 1, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R2", "rankNum": 2}, {"id": "1243", "variant": null, "birth": "11/22/2023", "parity": 1, "rec1": "肉用", "rec2": "200H12340", "rec3": "014H15831", "rank": "R1", "rankNum": 1}, {"id": "1406", "variant": null, "birth": "11/22/2019", "parity": 5, "rec1": "肉用", "rec2": "200H12340", "rec3": "014H15831", "rank": "R3", "rankNum": 3}, {"id": "1462", "variant": null, "birth": "9/25/2023", "parity": 1, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R12", "rankNum": 12}, {"id": "1525", "variant": null, "birth": null, "parity": 1, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R17", "rankNum": 17}, {"id": "1537", "variant": null, "birth": "12/11/2023", "parity": 1, "rec1": "肉用", "rec2": "200H12340", "rec3": "014H15831", "rank": "R4", "rankNum": 4}, {"id": "1549", "variant": null, "birth": "8/24/2023", "parity": 1, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R15", "rankNum": 15}, {"id": "1555", "variant": null, "birth": "11/21/2023", "parity": 1, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R2", "rankNum": 2}, {"id": "1585", "variant": null, "birth": null, "parity": 1, "rec1": "肉用", "rec2": "007H17338", "rec3": "200H12340", "rank": "R16", "rankNum": 16}, {"id": "1604", "variant": null, "birth": "10/30/2023", "parity": 1, "rec1": "肉用", "rec2": "200H12340", "rec3": "014H15831", "rank": "R5", "rankNum": 5}, {"id": "1752", "variant": null, "birth": null, "parity": 1, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R6", "rankNum": 6}, {"id": "1772", "variant": null, "birth": "8/16/2023", "parity": 1, "rec1": "肉用", "rec2": "200H12340", "rec3": "014H15831", "rank": "R1", "rankNum": 1}, {"id": "1797", "variant": null, "birth": "11/27/2023", "parity": 1, "rec1": "肉用", "rec2": "200H12340", "rec3": "014H15831", "rank": "R4", "rankNum": 4}, {"id": "1976", "variant": null, "birth": "10/16/2019", "parity": 4, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R4", "rankNum": 4}, {"id": "1991", "variant": null, "birth": "12/28/2023", "parity": 1, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R11", "rankNum": 11}, {"id": "2157", "variant": null, "birth": null, "parity": 1, "rec1": "肉用", "rec2": "200H12340", "rec3": "007H17338", "rank": "R6", "rankNum": 6}, {"id": "2732", "variant": null, "birth": "8/1/2023", "parity": 1, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R9", "rankNum": 9}, {"id": "2782", "variant": null, "birth": "12/28/2023", "parity": 1, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R6", "rankNum": 6}, {"id": "2802", "variant": null, "birth": "3/24/2018", "parity": 6, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R18", "rankNum": 18}, {"id": "3056", "variant": null, "birth": "12/29/2023", "parity": 1, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R9", "rankNum": 9}, {"id": "3063", "variant": null, "birth": null, "parity": 1, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R19", "rankNum": 19}, {"id": "3083", "variant": null, "birth": "12/4/2018", "parity": 5, "rec1": "肉用", "rec2": "200H12340", "rec3": "014H15831", "rank": "R3", "rankNum": 3}, {"id": "3140", "variant": null, "birth": "1/23/2019", "parity": 5, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R17", "rankNum": 17}, {"id": "3195", "variant": null, "birth": "3/3/2019", "parity": 5, "rec1": "肉用", "rec2": "200H12340", "rec3": "014H15831", "rank": "R2", "rankNum": 2}, {"id": "3211", "variant": null, "birth": "3/13/2019", "parity": 5, "rec1": "肉用", "rec2": "200H12340", "rec3": "014H15831", "rank": "R2", "rankNum": 2}, {"id": "3251", "variant": null, "birth": "4/13/2019", "parity": 5, "rec1": "肉用", "rec2": "200H12340", "rec3": "014H15831", "rank": "R4", "rankNum": 4}, {"id": "3383", "variant": null, "birth": "5/22/2019", "parity": 5, "rec1": "肉用", "rec2": "200H12340", "rec3": "014H15831", "rank": "R8", "rankNum": 8}, {"id": "3490", "variant": null, "birth": "7/24/2019", "parity": 5, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R2", "rankNum": 2}, {"id": "3525", "variant": null, "birth": "11/17/2019", "parity": 4, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R17", "rankNum": 17}, {"id": "3536", "variant": null, "birth": null, "parity": 5, "rec1": "肉用", "rec2": "200H12340", "rec3": "014H15831", "rank": "R1", "rankNum": 1}, {"id": "3580", "variant": null, "birth": "10/4/2023", "parity": 1, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R12", "rankNum": 12}, {"id": "3708", "variant": null, "birth": "4/18/2020", "parity": 4, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R1", "rankNum": 1}, {"id": "3715", "variant": null, "birth": "4/24/2020", "parity": 4, "rec1": "肉用", "rec2": "200H12340", "rec3": "014H15831", "rank": "R2", "rankNum": 2}, {"id": "3778", "variant": null, "birth": "6/24/2020", "parity": 4, "rec1": "肉用", "rec2": "200H12340", "rec3": "014H15831", "rank": "R1", "rankNum": 1}, {"id": "3800", "variant": null, "birth": "7/6/2020", "parity": 4, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R8", "rankNum": 8}, {"id": "3807", "variant": null, "birth": "7/8/2020", "parity": 4, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R4", "rankNum": 4}, {"id": "3808", "variant": null, "birth": "7/8/2020", "parity": 4, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R5", "rankNum": 5}, {"id": "3842", "variant": null, "birth": "8/7/2020", "parity": 4, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R15", "rankNum": 15}, {"id": "3854", "variant": null, "birth": "8/14/2020", "parity": 4, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R15", "rankNum": 15}, {"id": "3888", "variant": null, "birth": "9/11/2020", "parity": 4, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R19", "rankNum": 19}, {"id": "3902", "variant": null, "birth": "9/28/2020", "parity": 3, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R6", "rankNum": 6}, {"id": "3910", "variant": null, "birth": "10/5/2020", "parity": 4, "rec1": "肉用", "rec2": "200H12340", "rec3": "014H15831", "rank": "R7", "rankNum": 7}, {"id": "3964", "variant": null, "birth": "11/21/2020", "parity": 4, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R15", "rankNum": 15}, {"id": "3993", "variant": null, "birth": "12/16/2020", "parity": 3, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R19", "rankNum": 19}, {"id": "4002", "variant": null, "birth": "12/22/2020", "parity": 4, "rec1": "肉用", "rec2": "200H12340", "rec3": "014H15831", "rank": "R1", "rankNum": 1}, {"id": "4004", "variant": null, "birth": "12/23/2020", "parity": 4, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R11", "rankNum": 11}, {"id": "4009", "variant": null, "birth": "12/24/2020", "parity": 3, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R3", "rankNum": 3}, {"id": "4016", "variant": null, "birth": "12/26/2020", "parity": 4, "rec1": "肉用", "rec2": "007H16966", "rec3": "200H12340", "rank": "R8", "rankNum": 8}, {"id": "4025", "variant": null, "birth": "12/31/2020", "parity": 3, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R9", "rankNum": 9}, {"id": "4055", "variant": null, "birth": "1/27/2021", "parity": 4, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R7", "rankNum": 7}, {"id": "4138", "variant": null, "birth": null, "parity": 1, "rec1": "肉用", "rec2": "014H15831", "rec3": "007H17338", "rank": "R9", "rankNum": 9}, {"id": "4165", "variant": null, "birth": "4/13/2021", "parity": 3, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R8", "rankNum": 8}, {"id": "4169", "variant": null, "birth": "4/17/2021", "parity": 3, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R11", "rankNum": 11}, {"id": "4213", "variant": null, "birth": "5/21/2021", "parity": 4, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R6", "rankNum": 6}, {"id": "4214", "variant": null, "birth": "5/21/2021", "parity": 3, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R16", "rankNum": 16}, {"id": "4224", "variant": null, "birth": "5/26/2021", "parity": 3, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R14", "rankNum": 14}, {"id": "4253", "variant": null, "birth": "6/9/2021", "parity": 3, "rec1": "肉用", "rec2": "200H12340", "rec3": "014H15831", "rank": "R3", "rankNum": 3}, {"id": "4278", "variant": null, "birth": "6/23/2021", "parity": 3, "rec1": "肉用", "rec2": "007H17338", "rec3": "014H15831", "rank": "R15", "rankNum": 15}, {"id": "4284", "variant": null, "birth": "6/28/2021", "parity": 3, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R12", "rankNum": 12}, {"id": "4287", "variant": null, "birth": "6/30/2021", "parity": 3, "rec1": "肉用", "rec2": "007H17338", "rec3": "014H15831", "rank": "R13", "rankNum": 13}, {"id": "4304", "variant": null, "birth": "7/9/2021", "parity": 3, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R8", "rankNum": 8}, {"id": "4308", "variant": null, "birth": "7/12/2021", "parity": 3, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R11", "rankNum": 11}, {"id": "4335", "variant": null, "birth": "7/27/2021", "parity": 3, "rec1": "肉用", "rec2": "014H15831", "rec3": "007H17338", "rank": "R12", "rankNum": 12}, {"id": "4370", "variant": null, "birth": "8/30/2021", "parity": 3, "rec1": "肉用", "rec2": "200H12340", "rec3": "014H15831", "rank": "R1", "rankNum": 1}, {"id": "4395", "variant": null, "birth": "9/19/2021", "parity": 3, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R9", "rankNum": 9}, {"id": "4419", "variant": null, "birth": "10/3/2021", "parity": 3, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R18", "rankNum": 18}, {"id": "4445", "variant": null, "birth": "10/16/2021", "parity": 3, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R5", "rankNum": 5}, {"id": "4452", "variant": null, "birth": "10/18/2021", "parity": 3, "rec1": "肉用", "rec2": "200H12340", "rec3": "014H15831", "rank": "R1", "rankNum": 1}, {"id": "4453", "variant": null, "birth": "10/19/2021", "parity": 3, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R5", "rankNum": 5}, {"id": "4462", "variant": null, "birth": "10/24/2021", "parity": 3, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R16", "rankNum": 16}, {"id": "4474", "variant": null, "birth": "11/3/2021", "parity": 3, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R19", "rankNum": 19}, {"id": "4512", "variant": null, "birth": "12/8/2021", "parity": 3, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R16", "rankNum": 16}, {"id": "4526", "variant": null, "birth": "12/15/2021", "parity": 3, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R19", "rankNum": 19}, {"id": "4539", "variant": null, "birth": "12/25/2021", "parity": 3, "rec1": "肉用", "rec2": "200H12340", "rec3": "014H15831", "rank": "R5", "rankNum": 5}, {"id": "4541", "variant": null, "birth": "12/28/2021", "parity": 3, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R10", "rankNum": 10}, {"id": "4558", "variant": null, "birth": "1/7/2022", "parity": 3, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R11", "rankNum": 11}, {"id": "4561", "variant": null, "birth": "1/8/2022", "parity": 3, "rec1": "肉用", "rec2": "200H12340", "rec3": "014H15831", "rank": "R5", "rankNum": 5}, {"id": "4566", "variant": null, "birth": "1/11/2022", "parity": 3, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R8", "rankNum": 8}, {"id": "4573", "variant": null, "birth": "1/16/2022", "parity": 3, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R12", "rankNum": 12}, {"id": "4592", "variant": null, "birth": "1/26/2022", "parity": 3, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R7", "rankNum": 7}, {"id": "4593", "variant": null, "birth": "1/26/2022", "parity": 2, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R7", "rankNum": 7}, {"id": "4603", "variant": null, "birth": "2/2/2022", "parity": 3, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R14", "rankNum": 14}, {"id": "4619", "variant": null, "birth": "2/10/2022", "parity": 2, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R8", "rankNum": 8}, {"id": "4652", "variant": null, "birth": "3/12/2022", "parity": 3, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R18", "rankNum": 18}, {"id": "4662", "variant": null, "birth": "3/17/2022", "parity": 2, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R10", "rankNum": 10}, {"id": "4664", "variant": null, "birth": "3/18/2022", "parity": 2, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R13", "rankNum": 13}, {"id": "4670", "variant": null, "birth": "3/23/2022", "parity": 3, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R14", "rankNum": 14}, {"id": "4710", "variant": null, "birth": "4/12/2022", "parity": 2, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R14", "rankNum": 14}, {"id": "4725", "variant": null, "birth": "4/23/2022", "parity": 2, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R14", "rankNum": 14}, {"id": "4782", "variant": null, "birth": "6/23/2022", "parity": 2, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R14", "rankNum": 14}, {"id": "4813", "variant": null, "birth": "7/10/2022", "parity": 2, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R17", "rankNum": 17}, {"id": "4848", "variant": null, "birth": "8/5/2022", "parity": 2, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R5", "rankNum": 5}, {"id": "4908", "variant": null, "birth": "9/25/2022", "parity": 2, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R18", "rankNum": 18}, {"id": "4928", "variant": null, "birth": "10/11/2022", "parity": 2, "rec1": "肉用", "rec2": "007H17338", "rec3": "014H15831", "rank": "R13", "rankNum": 13}, {"id": "4949", "variant": null, "birth": "10/23/2022", "parity": 2, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R15", "rankNum": 15}, {"id": "4950", "variant": null, "birth": "10/23/2022", "parity": 2, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R3", "rankNum": 3}, {"id": "4965", "variant": null, "birth": "11/11/2022", "parity": 2, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R7", "rankNum": 7}, {"id": "5016", "variant": null, "birth": "12/29/2022", "parity": 2, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R15", "rankNum": 15}, {"id": "5062", "variant": null, "birth": "1/28/2023", "parity": 2, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R18", "rankNum": 18}, {"id": "5075", "variant": null, "birth": "2/12/2023", "parity": 2, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R10", "rankNum": 10}, {"id": "5078", "variant": null, "birth": "2/16/2023", "parity": 2, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R13", "rankNum": 13}, {"id": "5111", "variant": null, "birth": "3/15/2023", "parity": 2, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R4", "rankNum": 4}, {"id": "5125", "variant": null, "birth": "3/23/2023", "parity": 2, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R10", "rankNum": 10}, {"id": "5127", "variant": null, "birth": "3/24/2023", "parity": 2, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R10", "rankNum": 10}, {"id": "5128", "variant": null, "birth": "3/24/2023", "parity": 1, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R10", "rankNum": 10}, {"id": "5139", "variant": null, "birth": "4/4/2023", "parity": 2, "rec1": "肉用", "rec2": "007H17338", "rec3": "200H12340", "rank": "R16", "rankNum": 16}, {"id": "5182", "variant": null, "birth": "4/29/2023", "parity": 1, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R11", "rankNum": 11}, {"id": "5189", "variant": null, "birth": "5/4/2023", "parity": 1, "rec1": "肉用", "rec2": "007H16966", "rec3": "200H12340", "rank": "R12", "rankNum": 12}, {"id": "5208", "variant": null, "birth": "5/21/2023", "parity": 2, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R8", "rankNum": 8}, {"id": "5224", "variant": null, "birth": "5/28/2023", "parity": 1, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R8", "rankNum": 8}, {"id": "5235", "variant": null, "birth": "6/4/2023", "parity": 1, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R16", "rankNum": 16}, {"id": "5241", "variant": null, "birth": "6/10/2023", "parity": 1, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R14", "rankNum": 14}, {"id": "5277", "variant": null, "birth": "7/1/2023", "parity": 1, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R6", "rankNum": 6}, {"id": "5294", "variant": null, "birth": "7/7/2023", "parity": 1, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R9", "rankNum": 9}, {"id": "5305", "variant": null, "birth": "7/11/2023", "parity": 1, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R18", "rankNum": 18}, {"id": "5319", "variant": null, "birth": null, "parity": 1, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R10", "rankNum": 10}, {"id": "5326", "variant": null, "birth": "7/29/2023", "parity": 1, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R18", "rankNum": 18}, {"id": "5364", "variant": null, "birth": "8/24/2023", "parity": 1, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R3", "rankNum": 3}, {"id": "5365", "variant": null, "birth": "8/24/2023", "parity": 1, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R3", "rankNum": 3}, {"id": "5375", "variant": null, "birth": null, "parity": 1, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R16", "rankNum": 16}, {"id": "5407", "variant": null, "birth": "9/18/2023", "parity": 1, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R10", "rankNum": 10}, {"id": "5411", "variant": null, "birth": null, "parity": 1, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R13", "rankNum": 13}, {"id": "5420", "variant": null, "birth": "10/8/2023", "parity": 1, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R17", "rankNum": 17}, {"id": "5446", "variant": null, "birth": null, "parity": 1, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R17", "rankNum": 17}, {"id": "5457", "variant": null, "birth": "11/9/2023", "parity": 1, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R18", "rankNum": 18}, {"id": "5458", "variant": null, "birth": null, "parity": 1, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R14", "rankNum": 14}, {"id": "5463", "variant": null, "birth": null, "parity": 1, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R11", "rankNum": 11}, {"id": "5467", "variant": null, "birth": null, "parity": 1, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R13", "rankNum": 13}, {"id": "5472", "variant": null, "birth": null, "parity": 1, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R12", "rankNum": 12}, {"id": "5482", "variant": null, "birth": null, "parity": 1, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R15", "rankNum": 15}, {"id": "5484", "variant": null, "birth": null, "parity": 1, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R4", "rankNum": 4}, {"id": "5502", "variant": null, "birth": "12/7/2023", "parity": 0, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R45", "rankNum": 45}, {"id": "5506", "variant": null, "birth": "12/9/2023", "parity": 1, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R5", "rankNum": 5}, {"id": "5515", "variant": null, "birth": null, "parity": 1, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R9", "rankNum": 9}, {"id": "5531", "variant": null, "birth": "12/30/2023", "parity": 1, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R10", "rankNum": 10}, {"id": "5537", "variant": null, "birth": null, "parity": 1, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R7", "rankNum": 7}, {"id": "5550", "variant": null, "birth": "1/12/2024", "parity": 0, "rec1": "肉用", "rec2": "200H12340", "rec3": "014H15831", "rank": "R7", "rankNum": 7}, {"id": "5599", "variant": null, "birth": "2/20/2024", "parity": 1, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R18", "rankNum": 18}, {"id": "5617", "variant": null, "birth": "3/12/2024", "parity": 1, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R4", "rankNum": 4}, {"id": "5648", "variant": null, "birth": "4/12/2024", "parity": 1, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R18", "rankNum": 18}, {"id": "5667", "variant": null, "birth": "5/12/2024", "parity": 1, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R13", "rankNum": 13}, {"id": "5670", "variant": null, "birth": "5/15/2024", "parity": 1, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R7", "rankNum": 7}, {"id": "5678", "variant": null, "birth": "5/31/2024", "parity": 0, "rec1": "肉用", "rec2": "200H12340", "rec3": "014H15831", "rank": "R17", "rankNum": 17}, {"id": "5724", "variant": null, "birth": "7/7/2024", "parity": 0, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R26", "rankNum": 26}, {"id": "5765", "variant": null, "birth": "8/7/2024", "parity": 0, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R46", "rankNum": 46}, {"id": "5840", "variant": null, "birth": "9/27/2024", "parity": 0, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R17", "rankNum": 17}, {"id": "5849", "variant": null, "birth": "11/5/2023", "parity": 1, "rec1": "肉用", "rec2": "200H12340", "rec3": "014H15831", "rank": "R1", "rankNum": 1}, {"id": "5864", "variant": null, "birth": "10/12/2024", "parity": 0, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R37", "rankNum": 37}, {"id": "5870", "variant": null, "birth": "10/17/2024", "parity": 0, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R27", "rankNum": 27}, {"id": "5916", "variant": null, "birth": "11/13/2024", "parity": 0, "rec1": "肉用", "rec2": "014H15831", "rec3": "007H17338", "rank": "R34", "rankNum": 34}, {"id": "5930", "variant": null, "birth": "11/26/2024", "parity": 0, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R32", "rankNum": 32}, {"id": "5985", "variant": null, "birth": null, "parity": null, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R45", "rankNum": 45}, {"id": "5986", "variant": null, "birth": "1/22/2025", "parity": 0, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R45", "rankNum": 45}, {"id": "5995", "variant": null, "birth": "2/3/2025", "parity": 0, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R43", "rankNum": 43}, {"id": "6014", "variant": null, "birth": "2/15/2025", "parity": 0, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R32", "rankNum": 32}, {"id": "6211", "variant": null, "birth": "7/18/2025", "parity": 0, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R20", "rankNum": 20}, {"id": "6214", "variant": null, "birth": "7/19/2025", "parity": 0, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R41", "rankNum": 41}, {"id": "6256", "variant": null, "birth": "8/15/2025", "parity": 0, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R41", "rankNum": 41}, {"id": "6315", "variant": null, "birth": "9/30/2025", "parity": 0, "rec1": "肉用", "rec2": "200H12340", "rec3": "014H15831", "rank": "R6", "rankNum": 6}, {"id": "6333", "variant": null, "birth": "10/9/2025", "parity": 0, "rec1": "肉用", "rec2": "200H12340", "rec3": "014H15831", "rank": "R3", "rankNum": 3}, {"id": "6355", "variant": null, "birth": "10/25/2025", "parity": 0, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R41", "rankNum": 41}, {"id": "6363", "variant": null, "birth": "10/31/2025", "parity": 0, "rec1": "肉用", "rec2": "200H12340", "rec3": "014H15831", "rank": "R13", "rankNum": 13}, {"id": "6371", "variant": null, "birth": "11/3/2025", "parity": 0, "rec1": "肉用", "rec2": "014H15831", "rec3": "007H17338", "rank": "R40", "rankNum": 40}, {"id": "6372", "variant": null, "birth": "11/3/2025", "parity": 0, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R43", "rankNum": 43}, {"id": "6380", "variant": null, "birth": "11/9/2025", "parity": 0, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R46", "rankNum": 46}, {"id": "6414", "variant": null, "birth": "11/25/2025", "parity": 0, "rec1": "肉用", "rec2": "007H16966", "rec3": "014H15831", "rank": "R36", "rankNum": 36}, {"id": "6465", "variant": null, "birth": "12/29/2025", "parity": 0, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R46", "rankNum": 46}, {"id": "6466", "variant": null, "birth": "12/30/2025", "parity": 0, "rec1": "肉用", "rec2": "007H17338", "rec3": "014H15831", "rank": "R42", "rankNum": 42}, {"id": "6519", "variant": null, "birth": "1/31/2026", "parity": 0, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R48", "rankNum": 48}, {"id": "6533", "variant": null, "birth": "2/10/2026", "parity": 0, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R40", "rankNum": 40}, {"id": "6553", "variant": null, "birth": "2/28/2026", "parity": 0, "rec1": "肉用", "rec2": "007H16966", "rec3": "007H17338", "rank": "R37", "rankNum": 37}, {"id": "8471", "variant": null, "birth": null, "parity": 1, "rec1": "肉用", "rec2": "200H12340", "rec3": "014H15831", "rank": "R1", "rankNum": 1}, {"id": "5242", "variant": "1", "birth": null, "parity": null, "rec1": "肉用", "rec2": "007H17338", "rec3": "007H16966", "rank": "R15", "rankNum": 15}, {"id": "5866", "variant": "0", "birth": null, "parity": null, "rec1": "肉用", "rec2": "014H15831", "rec3": "200H12340", "rank": "R2", "rankNum": 2}, {"id": "1522", "variant": null, "birth": "9/5/2023", "parity": 1, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R71", "rankNum": 71}, {"id": "1741", "variant": null, "birth": "10/30/2023", "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R88", "rankNum": 88}, {"id": "1767", "variant": null, "birth": null, "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R52", "rankNum": 52}, {"id": "1811", "variant": null, "birth": "1/29/2024", "parity": 1, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R85", "rankNum": 85}, {"id": "2351", "variant": null, "birth": "12/12/2023", "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R75", "rankNum": 75}, {"id": "3055", "variant": null, "birth": "8/15/2023", "parity": 1, "rec1": "507H17338", "rec2": "777H13228", "rec3": "007H16966", "rank": "R52", "rankNum": 52}, {"id": "3067", "variant": null, "birth": "10/6/2023", "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R86", "rankNum": 86}, {"id": "3594", "variant": null, "birth": "1/14/2020", "parity": 4, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R51", "rankNum": 51}, {"id": "3623", "variant": null, "birth": "2/12/2020", "parity": 4, "rec1": "507H17338", "rec2": "777H13228", "rec3": "007H16966", "rank": "R48", "rankNum": 48}, {"id": "3796", "variant": null, "birth": "7/4/2020", "parity": 3, "rec1": "507H17338", "rec2": "014H15831", "rec3": "007H16966", "rank": "R55", "rankNum": 55}, {"id": "4354", "variant": null, "birth": "8/15/2021", "parity": 3, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R58", "rankNum": 58}, {"id": "4400", "variant": null, "birth": "9/23/2021", "parity": 3, "rec1": "507H17338", "rec2": "777H13228", "rec3": "007H16966", "rank": "R55", "rankNum": 55}, {"id": "4499", "variant": null, "birth": "11/30/2021", "parity": 3, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R64", "rankNum": 64}, {"id": "4503", "variant": null, "birth": "12/2/2021", "parity": 3, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R69", "rankNum": 69}, {"id": "4620", "variant": null, "birth": "2/11/2022", "parity": 3, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R63", "rankNum": 63}, {"id": "4711", "variant": null, "birth": "4/13/2022", "parity": 3, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R65", "rankNum": 65}, {"id": "4720", "variant": null, "birth": "4/21/2022", "parity": 2, "rec1": "507H17338", "rec2": "014H15831", "rec3": "007H16966", "rank": "R64", "rankNum": 64}, {"id": "4723", "variant": null, "birth": "4/23/2022", "parity": 2, "rec1": "507H17338", "rec2": "014H15831", "rec3": "007H16966", "rank": "R64", "rankNum": 64}, {"id": "4770", "variant": null, "birth": "6/14/2022", "parity": 2, "rec1": "507H17338", "rec2": "014H15831", "rec3": "007H16966", "rank": "R64", "rankNum": 64}, {"id": "4784", "variant": null, "birth": "6/24/2022", "parity": 2, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R53", "rankNum": 53}, {"id": "4795", "variant": null, "birth": "6/30/2022", "parity": 2, "rec1": "507H17338", "rec2": "007H16966", "rec3": "200H12340", "rank": "R63", "rankNum": 63}, {"id": "4834", "variant": null, "birth": "7/27/2022", "parity": 2, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R59", "rankNum": 59}, {"id": "4840", "variant": null, "birth": "7/30/2022", "parity": 2, "rec1": "507H17338", "rec2": "777H13228", "rec3": "007H16966", "rank": "R52", "rankNum": 52}, {"id": "4851", "variant": null, "birth": "8/10/2022", "parity": 2, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R52", "rankNum": 52}, {"id": "4866", "variant": null, "birth": "8/20/2022", "parity": 2, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R61", "rankNum": 61}, {"id": "4875", "variant": null, "birth": "8/26/2022", "parity": 2, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R51", "rankNum": 51}, {"id": "4884", "variant": null, "birth": "8/30/2022", "parity": 2, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R72", "rankNum": 72}, {"id": "4886", "variant": null, "birth": "8/31/2022", "parity": 2, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R80", "rankNum": 80}, {"id": "4898", "variant": null, "birth": "9/11/2022", "parity": 2, "rec1": "507H17338", "rec2": "014H15831", "rec3": "007H16966", "rank": "R57", "rankNum": 57}, {"id": "4932", "variant": null, "birth": "10/12/2022", "parity": 2, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R61", "rankNum": 61}, {"id": "4937", "variant": null, "birth": "10/17/2022", "parity": 2, "rec1": "507H17338", "rec2": "007H16966", "rec3": "200H12340", "rank": "R62", "rankNum": 62}, {"id": "4956", "variant": null, "birth": "10/26/2022", "parity": 2, "rec1": "507H17338", "rec2": "777H13228", "rec3": "007H16966", "rank": "R58", "rankNum": 58}, {"id": "4988", "variant": null, "birth": "12/4/2022", "parity": 2, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R74", "rankNum": 74}, {"id": "4990", "variant": null, "birth": "12/6/2022", "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R68", "rankNum": 68}, {"id": "5000", "variant": null, "birth": "12/18/2022", "parity": 2, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R62", "rankNum": 62}, {"id": "5022", "variant": null, "birth": "1/2/2023", "parity": 2, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R74", "rankNum": 74}, {"id": "5081", "variant": null, "birth": "2/17/2023", "parity": 2, "rec1": "507H17338", "rec2": "777H13228", "rec3": "007H16966", "rank": "R47", "rankNum": 47}, {"id": "5086", "variant": null, "birth": "2/26/2023", "parity": 2, "rec1": "507H17338", "rec2": "014H15831", "rec3": "007H16966", "rank": "R55", "rankNum": 55}, {"id": "5107", "variant": null, "birth": "3/13/2023", "parity": 1, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R73", "rankNum": 73}, {"id": "5122", "variant": null, "birth": null, "parity": 2, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R73", "rankNum": 73}, {"id": "5126", "variant": null, "birth": "3/24/2023", "parity": 2, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R53", "rankNum": 53}, {"id": "5131", "variant": null, "birth": "3/27/2023", "parity": 1, "rec1": "507H17338", "rec2": "777H13228", "rec3": "007H16966", "rank": "R56", "rankNum": 56}, {"id": "5141", "variant": null, "birth": "4/7/2023", "parity": 2, "rec1": "507H17338", "rec2": "777H13228", "rec3": "007H16966", "rank": "R48", "rankNum": 48}, {"id": "5147", "variant": null, "birth": "4/10/2023", "parity": 1, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R62", "rankNum": 62}, {"id": "5148", "variant": null, "birth": "9/28/2023", "parity": 2, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R61", "rankNum": 61}, {"id": "5222", "variant": null, "birth": "5/27/2023", "parity": 1, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R66", "rankNum": 66}, {"id": "5227", "variant": null, "birth": "5/29/2023", "parity": 1, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R66", "rankNum": 66}, {"id": "5229", "variant": null, "birth": "5/30/2023", "parity": 2, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R70", "rankNum": 70}, {"id": "5256", "variant": null, "birth": "11/27/2023", "parity": 1, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R66", "rankNum": 66}, {"id": "5280", "variant": null, "birth": "7/3/2023", "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R60", "rankNum": 60}, {"id": "5283", "variant": null, "birth": "7/4/2023", "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R58", "rankNum": 58}, {"id": "5285", "variant": null, "birth": "7/4/2023", "parity": 1, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R62", "rankNum": 62}, {"id": "5304", "variant": null, "birth": "4/3/2024", "parity": 1, "rec1": "507H17338", "rec2": "014H15831", "rec3": "007H16966", "rank": "R79", "rankNum": 79}, {"id": "5310", "variant": null, "birth": null, "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R60", "rankNum": 60}, {"id": "5322", "variant": null, "birth": null, "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "014H15831", "rank": "R83", "rankNum": 83}, {"id": "5341", "variant": null, "birth": null, "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R54", "rankNum": 54}, {"id": "5367", "variant": null, "birth": "8/25/2023", "parity": 1, "rec1": "507H17338", "rec2": "777H13228", "rec3": "007H16966", "rank": "R57", "rankNum": 57}, {"id": "5382", "variant": null, "birth": "9/2/2023", "parity": 1, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R73", "rankNum": 73}, {"id": "5394", "variant": null, "birth": "9/10/2023", "parity": 1, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R67", "rankNum": 67}, {"id": "5404", "variant": null, "birth": null, "parity": 1, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R67", "rankNum": 67}, {"id": "5408", "variant": null, "birth": "9/19/2023", "parity": 1, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R67", "rankNum": 67}, {"id": "5432", "variant": null, "birth": null, "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R57", "rankNum": 57}, {"id": "5437", "variant": null, "birth": "10/24/2023", "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R54", "rankNum": 54}, {"id": "5439", "variant": null, "birth": "10/25/2023", "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R55", "rankNum": 55}, {"id": "5448", "variant": null, "birth": "11/1/2023", "parity": 1, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R75", "rankNum": 75}, {"id": "5453", "variant": null, "birth": null, "parity": 1, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R63", "rankNum": 63}, {"id": "5455", "variant": null, "birth": "11/5/2023", "parity": 1, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R75", "rankNum": 75}, {"id": "5461", "variant": null, "birth": null, "parity": 1, "rec1": "507H17338", "rec2": "777H13228", "rec3": "007H16966", "rank": "R60", "rankNum": 60}, {"id": "5462", "variant": null, "birth": "11/11/2023", "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R51", "rankNum": 51}, {"id": "5477", "variant": null, "birth": "11/23/2023", "parity": 1, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R85", "rankNum": 85}, {"id": "5478", "variant": null, "birth": null, "parity": 1, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R85", "rankNum": 85}, {"id": "5488", "variant": null, "birth": null, "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R49", "rankNum": 49}, {"id": "5489", "variant": null, "birth": null, "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R50", "rankNum": 50}, {"id": "5498", "variant": null, "birth": null, "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R56", "rankNum": 56}, {"id": "5508", "variant": null, "birth": null, "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R49", "rankNum": 49}, {"id": "5512", "variant": null, "birth": null, "parity": 1, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R63", "rankNum": 63}, {"id": "5516", "variant": null, "birth": null, "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R55", "rankNum": 55}, {"id": "5527", "variant": null, "birth": null, "parity": 1, "rec1": "507H17338", "rec2": "777H13228", "rec3": "007H16966", "rank": "R51", "rankNum": 51}, {"id": "5540", "variant": null, "birth": null, "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R55", "rankNum": 55}, {"id": "5552", "variant": null, "birth": null, "parity": 1, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R71", "rankNum": 71}, {"id": "5557", "variant": null, "birth": null, "parity": 1, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R65", "rankNum": 65}, {"id": "5558", "variant": null, "birth": null, "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R54", "rankNum": 54}, {"id": "5561", "variant": null, "birth": null, "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R58", "rankNum": 58}, {"id": "5563", "variant": null, "birth": null, "parity": 1, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R72", "rankNum": 72}, {"id": "5564", "variant": null, "birth": null, "parity": 1, "rec1": "507H17338", "rec2": "777H13228", "rec3": "007H16966", "rank": "R49", "rankNum": 49}, {"id": "5566", "variant": null, "birth": null, "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R52", "rankNum": 52}, {"id": "5572", "variant": null, "birth": null, "parity": 1, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R61", "rankNum": 61}, {"id": "5576", "variant": null, "birth": null, "parity": 1, "rec1": "507H17338", "rec2": "777H13228", "rec3": "007H16966", "rank": "R57", "rankNum": 57}, {"id": "5578", "variant": null, "birth": null, "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R49", "rankNum": 49}, {"id": "5582", "variant": null, "birth": null, "parity": 1, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R69", "rankNum": 69}, {"id": "5592", "variant": null, "birth": null, "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R56", "rankNum": 56}, {"id": "5602", "variant": null, "birth": "2/24/2024", "parity": 1, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R67", "rankNum": 67}, {"id": "5606", "variant": null, "birth": "2/24/2024", "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R50", "rankNum": 50}, {"id": "5611", "variant": null, "birth": "3/5/2024", "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R51", "rankNum": 51}, {"id": "5612", "variant": null, "birth": "3/5/2024", "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R55", "rankNum": 55}, {"id": "5615", "variant": null, "birth": "3/11/2024", "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R54", "rankNum": 54}, {"id": "5619", "variant": null, "birth": "3/14/2024", "parity": 1, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R63", "rankNum": 63}, {"id": "5631", "variant": null, "birth": "3/22/2024", "parity": 1, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R71", "rankNum": 71}, {"id": "5637", "variant": null, "birth": "3/30/2024", "parity": 1, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R74", "rankNum": 74}, {"id": "5638", "variant": null, "birth": "3/31/2024", "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R51", "rankNum": 51}, {"id": "5642", "variant": null, "birth": "4/6/2024", "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R59", "rankNum": 59}, {"id": "5645", "variant": null, "birth": "4/8/2024", "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R89", "rankNum": 89}, {"id": "5647", "variant": null, "birth": "4/12/2024", "parity": 1, "rec1": "507H17338", "rec2": "777H13228", "rec3": "007H16966", "rank": "R48", "rankNum": 48}, {"id": "5649", "variant": null, "birth": "4/14/2024", "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R61", "rankNum": 61}, {"id": "5654", "variant": null, "birth": "4/22/2024", "parity": 0, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R70", "rankNum": 70}, {"id": "5665", "variant": null, "birth": "5/12/2024", "parity": 1, "rec1": "507H17338", "rec2": "014H15831", "rec3": "007H16966", "rank": "R53", "rankNum": 53}, {"id": "5666", "variant": null, "birth": "5/12/2024", "parity": 1, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R62", "rankNum": 62}, {"id": "5668", "variant": null, "birth": "5/13/2024", "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R54", "rankNum": 54}, {"id": "5680", "variant": null, "birth": "6/3/2024", "parity": 1, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R67", "rankNum": 67}, {"id": "5688", "variant": null, "birth": "6/11/2024", "parity": 1, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R64", "rankNum": 64}, {"id": "5694", "variant": null, "birth": "6/13/2024", "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R59", "rankNum": 59}, {"id": "5696", "variant": null, "birth": "6/18/2024", "parity": 1, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R62", "rankNum": 62}, {"id": "5697", "variant": null, "birth": "6/18/2024", "parity": 1, "rec1": "507H17338", "rec2": "777H13228", "rec3": "007H16966", "rank": "R47", "rankNum": 47}, {"id": "5708", "variant": null, "birth": "6/25/2024", "parity": 1, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R62", "rankNum": 62}, {"id": "5709", "variant": null, "birth": "6/26/2024", "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R58", "rankNum": 58}, {"id": "5710", "variant": null, "birth": "6/27/2024", "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R65", "rankNum": 65}, {"id": "5711", "variant": null, "birth": "6/27/2024", "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R52", "rankNum": 52}, {"id": "5717", "variant": null, "birth": "7/1/2024", "parity": 1, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R70", "rankNum": 70}, {"id": "5721", "variant": null, "birth": "7/7/2024", "parity": 1, "rec1": "507H17338", "rec2": "014H15831", "rec3": "007H16966", "rank": "R59", "rankNum": 59}, {"id": "5741", "variant": null, "birth": "7/19/2024", "parity": 0, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R88", "rankNum": 88}, {"id": "5743", "variant": null, "birth": "7/21/2024", "parity": 0, "rec1": "507H17338", "rec2": "014H15831", "rec3": "007H16966", "rank": "R78", "rankNum": 78}, {"id": "5747", "variant": null, "birth": "7/25/2024", "parity": 1, "rec1": "507H17338", "rec2": "014H15831", "rec3": "200H12340", "rank": "R86", "rankNum": 86}, {"id": "5753", "variant": null, "birth": "7/30/2024", "parity": 1, "rec1": "507H17338", "rec2": "014H15831", "rec3": "007H16966", "rank": "R87", "rankNum": 87}, {"id": "5761", "variant": null, "birth": "8/4/2024", "parity": 0, "rec1": "507H17338", "rec2": "014H15831", "rec3": "007H16966", "rank": "R88", "rankNum": 88}, {"id": "5762", "variant": null, "birth": "8/5/2024", "parity": 0, "rec1": "507H17338", "rec2": "200H12340", "rec3": "014H15831", "rank": "R83", "rankNum": 83}, {"id": "5768", "variant": null, "birth": "8/9/2024", "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R85", "rankNum": 85}, {"id": "5779", "variant": null, "birth": "8/15/2024", "parity": 0, "rec1": "507H17338", "rec2": "777H13228", "rec3": "007H16966", "rank": "R60", "rankNum": 60}, {"id": "5782", "variant": null, "birth": "8/16/2024", "parity": 0, "rec1": "507H17338", "rec2": "014H15831", "rec3": "007H16966", "rank": "R80", "rankNum": 80}, {"id": "5784", "variant": null, "birth": "8/17/2024", "parity": 1, "rec1": "507H17338", "rec2": "777H13308", "rec3": "014H15831", "rank": "R86", "rankNum": 86}, {"id": "5788", "variant": null, "birth": "8/20/2024", "parity": 0, "rec1": "507H17338", "rec2": "200H12340", "rec3": "014H15831", "rank": "R69", "rankNum": 69}, {"id": "5790", "variant": null, "birth": "8/21/2024", "parity": 0, "rec1": "507H17338", "rec2": "777H13228", "rec3": "007H16966", "rank": "R60", "rankNum": 60}, {"id": "5791", "variant": null, "birth": "8/21/2024", "parity": 1, "rec1": "507H17338", "rec2": "014H15831", "rec3": "007H16966", "rank": "R76", "rankNum": 76}, {"id": "5793", "variant": null, "birth": "8/22/2024", "parity": 0, "rec1": "507H17338", "rec2": "200H12340", "rec3": "014H15831", "rank": "R83", "rankNum": 83}, {"id": "5802", "variant": null, "birth": "8/28/2024", "parity": 1, "rec1": "507H17338", "rec2": "014H15831", "rec3": "200H12340", "rank": "R91", "rankNum": 91}, {"id": "5804", "variant": null, "birth": "8/29/2024", "parity": 0, "rec1": "507H17338", "rec2": "014H15831", "rec3": "200H12340", "rank": "R90", "rankNum": 90}, {"id": "5812", "variant": null, "birth": "9/3/2024", "parity": 0, "rec1": "507H17338", "rec2": "014H15831", "rec3": "007H16966", "rank": "R91", "rankNum": 91}, {"id": "5821", "variant": null, "birth": "9/11/2024", "parity": 0, "rec1": "507H17338", "rec2": "200H12340", "rec3": "014H15831", "rank": "R84", "rankNum": 84}, {"id": "5833", "variant": null, "birth": "9/20/2024", "parity": 0, "rec1": "507H17338", "rec2": "014H15831", "rec3": "007H16966", "rank": "R88", "rankNum": 88}, {"id": "5846", "variant": null, "birth": "10/1/2024", "parity": 0, "rec1": "507H17338", "rec2": "200H12340", "rec3": "014H15831", "rank": "R85", "rankNum": 85}, {"id": "5853", "variant": null, "birth": "10/5/2024", "parity": 0, "rec1": "507H17338", "rec2": "014H15831", "rec3": "200H12340", "rank": "R89", "rankNum": 89}, {"id": "5879", "variant": null, "birth": "10/20/2024", "parity": 0, "rec1": "507H17338", "rec2": "014H15831", "rec3": "007H16966", "rank": "R94", "rankNum": 94}, {"id": "5886", "variant": null, "birth": "10/26/2024", "parity": 0, "rec1": "507H17338", "rec2": "014H15831", "rec3": "007H16966", "rank": "R88", "rankNum": 88}, {"id": "5895", "variant": null, "birth": "11/3/2024", "parity": 0, "rec1": "507H17338", "rec2": "014H15831", "rec3": "200H12340", "rank": "R90", "rankNum": 90}, {"id": "5896", "variant": null, "birth": "11/3/2024", "parity": 0, "rec1": "507H17338", "rec2": "014H15831", "rec3": "007H16966", "rank": "R88", "rankNum": 88}, {"id": "5922", "variant": null, "birth": "11/19/2024", "parity": 0, "rec1": "507H17338", "rec2": "200H12340", "rec3": "014H15831", "rank": "R82", "rankNum": 82}, {"id": "5934", "variant": null, "birth": "11/29/2024", "parity": 0, "rec1": "507H17338", "rec2": "014H15831", "rec3": "200H12340", "rank": "R94", "rankNum": 94}, {"id": "5938", "variant": null, "birth": "12/2/2024", "parity": 0, "rec1": "507H17338", "rec2": "014H15831", "rec3": "007H16966", "rank": "R87", "rankNum": 87}, {"id": "5941", "variant": null, "birth": "12/6/2024", "parity": 0, "rec1": "507H17338", "rec2": "014H15831", "rec3": "007H16966", "rank": "R88", "rankNum": 88}, {"id": "5943", "variant": null, "birth": "12/9/2024", "parity": 0, "rec1": "507H17338", "rec2": "200H12340", "rec3": "014H15831", "rank": "R80", "rankNum": 80}, {"id": "5944", "variant": null, "birth": "12/9/2024", "parity": 0, "rec1": "507H17338", "rec2": "014H15831", "rec3": "200H12340", "rank": "R89", "rankNum": 89}, {"id": "5960", "variant": null, "birth": "12/28/2024", "parity": 0, "rec1": "507H17338", "rec2": "200H12340", "rec3": "014H15831", "rank": "R83", "rankNum": 83}, {"id": "5962", "variant": null, "birth": "12/29/2024", "parity": 0, "rec1": "507H17338", "rec2": "200H12340", "rec3": "014H15831", "rank": "R87", "rankNum": 87}, {"id": "5965", "variant": null, "birth": "1/4/2025", "parity": 0, "rec1": "507H17338", "rec2": "200H12340", "rec3": "014H15831", "rank": "R80", "rankNum": 80}, {"id": "5979", "variant": null, "birth": "1/16/2025", "parity": 0, "rec1": "507H17338", "rec2": "200H12340", "rec3": "014H15831", "rank": "R84", "rankNum": 84}, {"id": "5988", "variant": null, "birth": "1/23/2025", "parity": 0, "rec1": "507H17338", "rec2": "014H15831", "rec3": "", "rank": "R93", "rankNum": 93}, {"id": "6015", "variant": null, "birth": "2/17/2025", "parity": 0, "rec1": "507H17338", "rec2": "200H12340", "rec3": "014H15831", "rank": "R84", "rankNum": 84}, {"id": "6045", "variant": null, "birth": "3/14/2025", "parity": 0, "rec1": "507H17338", "rec2": "014H15831", "rec3": "007H16966", "rank": "R91", "rankNum": 91}, {"id": "6046", "variant": null, "birth": "3/14/2025", "parity": 0, "rec1": "507H17338", "rec2": "014H15831", "rec3": "007H16966", "rank": "R91", "rankNum": 91}, {"id": "6063", "variant": null, "birth": "3/25/2025", "parity": 0, "rec1": "507H17338", "rec2": "014H15831", "rec3": "200H12340", "rank": "R92", "rankNum": 92}, {"id": "6073", "variant": null, "birth": "4/3/2025", "parity": 0, "rec1": "507H17338", "rec2": "777H13308", "rec3": "014H15831", "rank": "R87", "rankNum": 87}, {"id": "6080", "variant": null, "birth": "4/10/2025", "parity": 0, "rec1": "507H17338", "rec2": "777H13228", "rec3": "007H16966", "rank": "R90", "rankNum": 90}, {"id": "6086", "variant": null, "birth": "4/18/2025", "parity": 0, "rec1": "507H17338", "rec2": "200H12340", "rec3": "007H16966", "rank": "R71", "rankNum": 71}, {"id": "6090", "variant": null, "birth": "4/20/2025", "parity": 0, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R93", "rankNum": 93}, {"id": "6091", "variant": null, "birth": "4/20/2025", "parity": 0, "rec1": "507H17338", "rec2": "014H15831", "rec3": "200H12340", "rank": "R94", "rankNum": 94}, {"id": "6092", "variant": null, "birth": "4/21/2025", "parity": 0, "rec1": "507H17338", "rec2": "777H13308", "rec3": "014H15831", "rank": "R84", "rankNum": 84}, {"id": "6101", "variant": null, "birth": "4/29/2025", "parity": 0, "rec1": "507H17338", "rec2": "014H15831", "rec3": "200H12340", "rank": "R90", "rankNum": 90}, {"id": "6114", "variant": null, "birth": "5/15/2025", "parity": 0, "rec1": "507H17338", "rec2": "200H12340", "rec3": "014H15831", "rank": "R83", "rankNum": 83}, {"id": "6115", "variant": null, "birth": "5/17/2025", "parity": 0, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R93", "rankNum": 93}, {"id": "6120", "variant": null, "birth": "5/24/2025", "parity": 0, "rec1": "507H17338", "rec2": "014H15831", "rec3": "007H16966", "rank": "R93", "rankNum": 93}, {"id": "6134", "variant": null, "birth": "6/4/2025", "parity": 0, "rec1": "507H17338", "rec2": "200H12340", "rec3": "014H15831", "rank": "R87", "rankNum": 87}, {"id": "6159", "variant": null, "birth": "6/19/2025", "parity": 0, "rec1": "507H17338", "rec2": "200H12340", "rec3": "014H15831", "rank": "R79", "rankNum": 79}, {"id": "6166", "variant": null, "birth": "6/23/2025", "parity": 0, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R92", "rankNum": 92}, {"id": "6167", "variant": null, "birth": "6/24/2025", "parity": 0, "rec1": "507H17338", "rec2": "014H15831", "rec3": "200H12340", "rank": "R91", "rankNum": 91}, {"id": "6171", "variant": null, "birth": "6/30/2025", "parity": 0, "rec1": "507H17338", "rec2": "200H12340", "rec3": "014H15831", "rank": "R81", "rankNum": 81}, {"id": "6181", "variant": null, "birth": "7/7/2025", "parity": 0, "rec1": "507H17338", "rec2": "014H15831", "rec3": "200H12340", "rank": "R90", "rankNum": 90}, {"id": "6196", "variant": null, "birth": "7/13/2025", "parity": 0, "rec1": "507H17338", "rec2": "200H12340", "rec3": "014H15831", "rank": "R81", "rankNum": 81}, {"id": "6200", "variant": null, "birth": "7/13/2025", "parity": 0, "rec1": "507H17338", "rec2": "014H15831", "rec3": "007H16966", "rank": "R90", "rankNum": 90}, {"id": "6201", "variant": null, "birth": "7/13/2025", "parity": 0, "rec1": "507H17338", "rec2": "777H13308", "rec3": "014H15831", "rank": "R85", "rankNum": 85}, {"id": "6204", "variant": null, "birth": "7/15/2025", "parity": 0, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R83", "rankNum": 83}, {"id": "6205", "variant": null, "birth": "7/15/2025", "parity": 0, "rec1": "507H17338", "rec2": "200H12340", "rec3": "014H15831", "rank": "R82", "rankNum": 82}, {"id": "6222", "variant": null, "birth": "7/24/2025", "parity": 0, "rec1": "507H17338", "rec2": "200H12340", "rec3": "014H15831", "rank": "R81", "rankNum": 81}, {"id": "6228", "variant": null, "birth": "7/26/2025", "parity": 0, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R99", "rankNum": 99}, {"id": "6235", "variant": null, "birth": "7/31/2025", "parity": 0, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R82", "rankNum": 82}, {"id": "6242", "variant": null, "birth": "8/9/2025", "parity": 0, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R95", "rankNum": 95}, {"id": "6254", "variant": null, "birth": "8/13/2025", "parity": 0, "rec1": "507H17338", "rec2": "200H12340", "rec3": "014H15831", "rank": "R87", "rankNum": 87}, {"id": "6259", "variant": null, "birth": "8/16/2025", "parity": 0, "rec1": "507H17338", "rec2": "200H12340", "rec3": "014H15831", "rank": "R83", "rankNum": 83}, {"id": "6273", "variant": null, "birth": "8/27/2025", "parity": 0, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R99", "rankNum": 99}, {"id": "6274", "variant": null, "birth": "8/27/2025", "parity": 0, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R93", "rankNum": 93}, {"id": "6278", "variant": null, "birth": "8/31/2025", "parity": 0, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R98", "rankNum": 98}, {"id": "6293", "variant": null, "birth": "9/15/2025", "parity": 0, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R87", "rankNum": 87}, {"id": "6294", "variant": null, "birth": null, "parity": null, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R92", "rankNum": 92}, {"id": "6307", "variant": null, "birth": "9/23/2025", "parity": 0, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R99", "rankNum": 99}, {"id": "6319", "variant": null, "birth": "10/3/2025", "parity": 0, "rec1": "507H17338", "rec2": "014H15831", "rec3": "200H12340", "rank": "R93", "rankNum": 93}, {"id": "6324", "variant": null, "birth": "10/5/2025", "parity": 0, "rec1": "507H17338", "rec2": "014H15831", "rec3": "200H12340", "rank": "R95", "rankNum": 95}, {"id": "6325", "variant": null, "birth": null, "parity": null, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R99", "rankNum": 99}, {"id": "6326", "variant": null, "birth": "10/8/2025", "parity": 0, "rec1": "507H17338", "rec2": "007H16966", "rec3": "200H12340", "rank": "R93", "rankNum": 93}, {"id": "6335", "variant": null, "birth": "10/10/2025", "parity": 0, "rec1": "507H17338", "rec2": "014H15831", "rec3": "007H16966", "rank": "R89", "rankNum": 89}, {"id": "6342", "variant": null, "birth": "10/19/2025", "parity": 0, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R86", "rankNum": 86}, {"id": "6344", "variant": null, "birth": null, "parity": null, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R88", "rankNum": 88}, {"id": "6349", "variant": null, "birth": "10/21/2025", "parity": 0, "rec1": "507H17338", "rec2": "777H13308", "rec3": "014H15831", "rank": "R87", "rankNum": 87}, {"id": "6368", "variant": null, "birth": "11/1/2025", "parity": 0, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R99", "rankNum": 99}, {"id": "6383", "variant": null, "birth": "11/10/2025", "parity": 0, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R98", "rankNum": 98}, {"id": "6391", "variant": null, "birth": "11/13/2025", "parity": 0, "rec1": "507H17338", "rec2": "014H15831", "rec3": "007H16966", "rank": "R89", "rankNum": 89}, {"id": "6398", "variant": null, "birth": "11/17/2025", "parity": 0, "rec1": "507H17338", "rec2": "777H13308", "rec3": "014H15831", "rank": "R80", "rankNum": 80}, {"id": "6446", "variant": null, "birth": "12/17/2025", "parity": 0, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R81", "rankNum": 81}, {"id": "6449", "variant": null, "birth": "12/18/2025", "parity": 0, "rec1": "507H17338", "rec2": "014H15831", "rec3": "", "rank": "R96", "rankNum": 96}, {"id": "6454", "variant": null, "birth": "12/21/2025", "parity": 0, "rec1": "507H17338", "rec2": "014H15831", "rec3": "007H16966", "rank": "R95", "rankNum": 95}, {"id": "6463", "variant": null, "birth": "12/29/2025", "parity": 0, "rec1": "507H17338", "rec2": "200H12340", "rec3": "014H15831", "rank": "R86", "rankNum": 86}, {"id": "6515", "variant": null, "birth": "1/29/2026", "parity": 0, "rec1": "507H17338", "rec2": "200H12340", "rec3": "014H15831", "rank": "R85", "rankNum": 85}, {"id": "6521", "variant": null, "birth": "2/1/2026", "parity": 0, "rec1": "507H17338", "rec2": "777H13228", "rec3": "007H16966", "rank": "R86", "rankNum": 86}, {"id": "6523", "variant": null, "birth": "2/3/2026", "parity": 0, "rec1": "507H17338", "rec2": "777H13228", "rec3": "014H15831", "rank": "R86", "rankNum": 86}, {"id": "6527", "variant": null, "birth": "2/5/2026", "parity": 0, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R80", "rankNum": 80}, {"id": "6532", "variant": null, "birth": "2/9/2026", "parity": 0, "rec1": "507H17338", "rec2": "777H13228", "rec3": "007H16966", "rank": "R89", "rankNum": 89}, {"id": "6537", "variant": null, "birth": "2/13/2026", "parity": 0, "rec1": "507H17338", "rec2": "777H13308", "rec3": "014H15831", "rank": "R85", "rankNum": 85}, {"id": "6547", "variant": null, "birth": "2/19/2026", "parity": 0, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R91", "rankNum": 91}, {"id": "6556", "variant": null, "birth": "3/6/2026", "parity": 0, "rec1": "507H17338", "rec2": "777H13308", "rec3": "014H15831", "rank": "R82", "rankNum": 82}, {"id": "6561", "variant": null, "birth": "3/8/2026", "parity": 0, "rec1": "507H17338", "rec2": "777H13228", "rec3": "014H15831", "rank": "R95", "rankNum": 95}, {"id": "6568", "variant": null, "birth": "3/12/2026", "parity": 0, "rec1": "507H17338", "rec2": "777H13308", "rec3": "007H16966", "rank": "R84", "rankNum": 84}, {"id": "6569", "variant": null, "birth": "3/12/2026", "parity": 0, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R98", "rankNum": 98}, {"id": "6584", "variant": null, "birth": "3/24/2026", "parity": 0, "rec1": "507H17338", "rec2": "014H15831", "rec3": "007H16966", "rank": "R95", "rankNum": 95}, {"id": "6589", "variant": null, "birth": "3/27/2026", "parity": 0, "rec1": "507H17338", "rec2": "777H13228", "rec3": "014H15831", "rank": "R84", "rankNum": 84}, {"id": "6590", "variant": null, "birth": "3/28/2026", "parity": 0, "rec1": "507H17338", "rec2": "777H13228", "rec3": "007H16966", "rank": "R96", "rankNum": 96}, {"id": "6626", "variant": null, "birth": "5/11/2026", "parity": 0, "rec1": "507H17338", "rec2": "014H15831", "rec3": "007H16966", "rank": "R90", "rankNum": 90}, {"id": "6638", "variant": null, "birth": "5/21/2026", "parity": 0, "rec1": "507H17338", "rec2": "777H13228", "rec3": "007H16966", "rank": "R94", "rankNum": 94}, {"id": "6640", "variant": null, "birth": "5/23/2026", "parity": 0, "rec1": "507H17338", "rec2": "014H15831", "rec3": "200H12340", "rank": "R93", "rankNum": 93}, {"id": "6641", "variant": null, "birth": "5/23/2026", "parity": 0, "rec1": "507H17338", "rec2": "014H15831", "rec3": "007H16966", "rank": "R89", "rankNum": 89}, {"id": "6644", "variant": null, "birth": "5/27/2026", "parity": 0, "rec1": "507H17338", "rec2": "014H15831", "rec3": "007H16966", "rank": "R97", "rankNum": 97}, {"id": "6649", "variant": null, "birth": "5/30/2026", "parity": 0, "rec1": "507H17338", "rec2": "777H13228", "rec3": "014H15831", "rank": "R90", "rankNum": 90}, {"id": "6653", "variant": null, "birth": "5/31/2026", "parity": 0, "rec1": "507H17338", "rec2": "777H13308", "rec3": "014H15831", "rank": "R81", "rankNum": 81}, {"id": "6657", "variant": null, "birth": "6/4/2026", "parity": 0, "rec1": "507H17338", "rec2": "777H13308", "rec3": "014H15831", "rank": "R82", "rankNum": 82}, {"id": "5242", "variant": "3", "birth": null, "parity": null, "rec1": "507H17338", "rec2": "007H16966", "rec3": "014H15831", "rank": "R85", "rankNum": 85}, {"id": "5866", "variant": "1", "birth": null, "parity": null, "rec1": "507H17338", "rec2": "014H15831", "rec3": "200H12340", "rank": "R94", "rankNum": 94}, {"id": "1095", "variant": null, "birth": "7/16/2023", "parity": 1, "rec1": "777H13228", "rec2": "014H15831", "rec3": "007H17338", "rank": "R26", "rankNum": 26}, {"id": "1514", "variant": null, "birth": "11/29/2023", "parity": 1, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R22", "rankNum": 22}, {"id": "1600", "variant": null, "birth": "9/19/2023", "parity": 1, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R28", "rankNum": 28}, {"id": "1755", "variant": null, "birth": null, "parity": 2, "rec1": "777H13228", "rec2": "014H15831", "rec3": "007H17338", "rank": "R28", "rankNum": 28}, {"id": "1756", "variant": null, "birth": "7/2/2023", "parity": 1, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R21", "rankNum": 21}, {"id": "1765", "variant": null, "birth": null, "parity": 1, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R23", "rankNum": 23}, {"id": "2295", "variant": null, "birth": null, "parity": null, "rec1": "777H13228", "rec2": "507H17338", "rec3": "200H12340", "rank": "R46", "rankNum": 46}, {"id": "3006", "variant": null, "birth": "11/1/2023", "parity": 1, "rec1": "777H13228", "rec2": "777H13308", "rec3": "200H12340", "rank": "R56", "rankNum": 56}, {"id": "3060", "variant": null, "birth": null, "parity": 1, "rec1": "777H13228", "rec2": "014H15831", "rec3": "007H17338", "rank": "R28", "rankNum": 28}, {"id": "3150", "variant": null, "birth": "11/12/2023", "parity": 1, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R21", "rankNum": 21}, {"id": "3323", "variant": null, "birth": "12/30/2023", "parity": 1, "rec1": "777H13228", "rec2": "777H13308", "rec3": "007H16966", "rank": "R51", "rankNum": 51}, {"id": "3343", "variant": null, "birth": "6/23/2019", "parity": 5, "rec1": "777H13228", "rec2": "014H15831", "rec3": "007H17338", "rank": "R24", "rankNum": 24}, {"id": "3344", "variant": null, "birth": "6/24/2019", "parity": 4, "rec1": "777H13228", "rec2": "014H15831", "rec3": "007H17338", "rank": "R24", "rankNum": 24}, {"id": "3483", "variant": null, "birth": "10/15/2019", "parity": 5, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R24", "rankNum": 24}, {"id": "3601", "variant": null, "birth": "1/20/2020", "parity": 5, "rec1": "777H13228", "rec2": "007H17338", "rec3": "200H12340", "rank": "R30", "rankNum": 30}, {"id": "3677", "variant": null, "birth": "3/24/2020", "parity": 4, "rec1": "777H13228", "rec2": "014H15831", "rec3": "007H17338", "rank": "R25", "rankNum": 25}, {"id": "3690", "variant": null, "birth": "4/4/2020", "parity": 4, "rec1": "777H13228", "rec2": "507H17338", "rec3": "014H15831", "rank": "R46", "rankNum": 46}, {"id": "3695", "variant": null, "birth": "4/9/2020", "parity": 4, "rec1": "777H13228", "rec2": "014H15831", "rec3": "007H17338", "rank": "R28", "rankNum": 28}, {"id": "3696", "variant": null, "birth": "4/9/2020", "parity": 4, "rec1": "777H13228", "rec2": "007H17338", "rec3": "200H12340", "rank": "R31", "rankNum": 31}, {"id": "3926", "variant": null, "birth": "10/19/2020", "parity": 4, "rec1": "777H13228", "rec2": "007H17338", "rec3": "014H15831", "rank": "R38", "rankNum": 38}, {"id": "3976", "variant": null, "birth": "12/2/2020", "parity": 4, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R29", "rankNum": 29}, {"id": "3984", "variant": null, "birth": "12/7/2020", "parity": 4, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R29", "rankNum": 29}, {"id": "3997", "variant": null, "birth": "12/19/2020", "parity": 4, "rec1": "777H13228", "rec2": "007H17338", "rec3": "200H12340", "rank": "R33", "rankNum": 33}, {"id": "4012", "variant": null, "birth": "12/25/2020", "parity": 3, "rec1": "777H13228", "rec2": "014H15831", "rec3": "007H17338", "rank": "R28", "rankNum": 28}, {"id": "4026", "variant": null, "birth": "1/1/2021", "parity": 3, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R29", "rankNum": 29}, {"id": "4105", "variant": null, "birth": "2/28/2021", "parity": 3, "rec1": "777H13228", "rec2": "014H15831", "rec3": "007H17338", "rank": "R25", "rankNum": 25}, {"id": "4272", "variant": null, "birth": "6/22/2021", "parity": 3, "rec1": "777H13228", "rec2": "507H17338", "rec3": "014H15831", "rank": "R39", "rankNum": 39}, {"id": "4273", "variant": null, "birth": "6/22/2021", "parity": 3, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R23", "rankNum": 23}, {"id": "4299", "variant": null, "birth": "7/6/2021", "parity": 3, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R22", "rankNum": 22}, {"id": "4377", "variant": null, "birth": "9/3/2021", "parity": 3, "rec1": "777H13228", "rec2": "014H15831", "rec3": "007H17338", "rank": "R24", "rankNum": 24}, {"id": "4392", "variant": null, "birth": "9/16/2021", "parity": 3, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R25", "rankNum": 25}, {"id": "4414", "variant": null, "birth": "10/1/2021", "parity": 2, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R27", "rankNum": 27}, {"id": "4468", "variant": null, "birth": "10/31/2021", "parity": 3, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R22", "rankNum": 22}, {"id": "4524", "variant": null, "birth": "12/14/2021", "parity": 1, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R22", "rankNum": 22}, {"id": "4544", "variant": null, "birth": "12/28/2021", "parity": 2, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R20", "rankNum": 20}, {"id": "4569", "variant": null, "birth": "1/12/2022", "parity": 3, "rec1": "777H13228", "rec2": "014H15831", "rec3": "007H17338", "rank": "R25", "rankNum": 25}, {"id": "4589", "variant": null, "birth": "1/25/2022", "parity": 3, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R21", "rankNum": 21}, {"id": "4602", "variant": null, "birth": "2/2/2022", "parity": 3, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R21", "rankNum": 21}, {"id": "4621", "variant": null, "birth": "2/12/2022", "parity": 2, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R23", "rankNum": 23}, {"id": "4624", "variant": null, "birth": "2/16/2022", "parity": 2, "rec1": "777H13228", "rec2": "014H15831", "rec3": "007H17338", "rank": "R26", "rankNum": 26}, {"id": "4635", "variant": null, "birth": "2/26/2022", "parity": 3, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R21", "rankNum": 21}, {"id": "4646", "variant": null, "birth": "3/7/2022", "parity": 2, "rec1": "777H13228", "rec2": "007H17338", "rec3": "200H12340", "rank": "R37", "rankNum": 37}, {"id": "4648", "variant": null, "birth": "3/8/2022", "parity": 3, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R23", "rankNum": 23}, {"id": "4666", "variant": null, "birth": "3/19/2022", "parity": 3, "rec1": "777H13228", "rec2": "014H15831", "rec3": "007H17338", "rank": "R26", "rankNum": 26}, {"id": "4672", "variant": null, "birth": "3/24/2022", "parity": 2, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R20", "rankNum": 20}, {"id": "4688", "variant": null, "birth": "3/28/2022", "parity": 2, "rec1": "777H13228", "rec2": "014H15831", "rec3": "007H17338", "rank": "R26", "rankNum": 26}, {"id": "4701", "variant": null, "birth": "4/6/2022", "parity": 2, "rec1": "777H13228", "rec2": "507H17338", "rec3": "014H15831", "rank": "R44", "rankNum": 44}, {"id": "4726", "variant": null, "birth": "4/23/2022", "parity": 2, "rec1": "777H13228", "rec2": "507H17338", "rec3": "014H15831", "rank": "R44", "rankNum": 44}, {"id": "4747", "variant": null, "birth": "5/15/2022", "parity": 3, "rec1": "777H13228", "rec2": "014H15831", "rec3": "007H17338", "rank": "R27", "rankNum": 27}, {"id": "4760", "variant": null, "birth": "6/2/2022", "parity": 3, "rec1": "777H13228", "rec2": "014H15831", "rec3": "007H17338", "rank": "R24", "rankNum": 24}, {"id": "4785", "variant": null, "birth": "6/25/2022", "parity": 2, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R29", "rankNum": 29}, {"id": "4796", "variant": null, "birth": "6/30/2022", "parity": 2, "rec1": "777H13228", "rec2": "014H15831", "rec3": "007H17338", "rank": "R27", "rankNum": 27}, {"id": "4800", "variant": null, "birth": "7/4/2022", "parity": 3, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R27", "rankNum": 27}, {"id": "4829", "variant": null, "birth": "7/22/2022", "parity": 2, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R30", "rankNum": 30}, {"id": "4846", "variant": null, "birth": "8/5/2022", "parity": 2, "rec1": "777H13228", "rec2": "777H13308", "rec3": "007H16966", "rank": "R55", "rankNum": 55}, {"id": "4872", "variant": null, "birth": "8/25/2022", "parity": 2, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R22", "rankNum": 22}, {"id": "4873", "variant": null, "birth": "8/26/2022", "parity": 2, "rec1": "777H13228", "rec2": "014H15831", "rec3": "007H17338", "rank": "R27", "rankNum": 27}, {"id": "4901", "variant": null, "birth": "9/18/2022", "parity": 2, "rec1": "777H13228", "rec2": "777H13308", "rec3": "007H16966", "rank": "R59", "rankNum": 59}, {"id": "4906", "variant": null, "birth": "9/23/2022", "parity": 2, "rec1": "777H13228", "rec2": "777H13308", "rec3": "007H16966", "rank": "R59", "rankNum": 59}, {"id": "4912", "variant": null, "birth": "10/2/2022", "parity": 2, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R21", "rankNum": 21}, {"id": "4918", "variant": null, "birth": "10/5/2022", "parity": 2, "rec1": "777H13228", "rec2": "007H17338", "rec3": "200H12340", "rank": "R31", "rankNum": 31}, {"id": "4924", "variant": null, "birth": "10/9/2022", "parity": 2, "rec1": "777H13228", "rec2": "014H15831", "rec3": "007H17338", "rank": "R25", "rankNum": 25}, {"id": "4933", "variant": null, "birth": "10/13/2022", "parity": 2, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R20", "rankNum": 20}, {"id": "5005", "variant": null, "birth": "12/21/2022", "parity": 2, "rec1": "777H13228", "rec2": "014H15831", "rec3": "007H17338", "rank": "R25", "rankNum": 25}, {"id": "5083", "variant": null, "birth": "2/20/2023", "parity": 2, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R20", "rankNum": 20}, {"id": "5097", "variant": null, "birth": "3/6/2023", "parity": 2, "rec1": "777H13228", "rec2": "507H17338", "rec3": "007H16966", "rank": "R50", "rankNum": 50}, {"id": "5130", "variant": null, "birth": "3/25/2023", "parity": 1, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R20", "rankNum": 20}, {"id": "5145", "variant": null, "birth": "4/9/2023", "parity": 1, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R20", "rankNum": 20}, {"id": "5155", "variant": null, "birth": "4/9/2023", "parity": 1, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R20", "rankNum": 20}, {"id": "5187", "variant": null, "birth": "5/4/2023", "parity": 1, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R22", "rankNum": 22}, {"id": "5209", "variant": null, "birth": "5/21/2023", "parity": 1, "rec1": "777H13228", "rec2": "014H15831", "rec3": "007H17338", "rank": "R26", "rankNum": 26}, {"id": "5252", "variant": null, "birth": "6/17/2023", "parity": 1, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R20", "rankNum": 20}, {"id": "5257", "variant": null, "birth": "6/22/2023", "parity": 1, "rec1": "777H13228", "rec2": "007H17338", "rec3": "200H12340", "rank": "R34", "rankNum": 34}, {"id": "5266", "variant": null, "birth": "6/27/2023", "parity": 2, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R28", "rankNum": 28}, {"id": "5267", "variant": null, "birth": "6/27/2023", "parity": 1, "rec1": "777H13228", "rec2": "014H15831", "rec3": "007H17338", "rank": "R27", "rankNum": 27}, {"id": "5278", "variant": null, "birth": "7/1/2023", "parity": 1, "rec1": "777H13228", "rec2": "014H15831", "rec3": "007H17338", "rank": "R24", "rankNum": 24}, {"id": "5297", "variant": null, "birth": "7/8/2023", "parity": 1, "rec1": "777H13228", "rec2": "014H15831", "rec3": "007H17338", "rank": "R26", "rankNum": 26}, {"id": "5311", "variant": null, "birth": "7/14/2023", "parity": 1, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R21", "rankNum": 21}, {"id": "5315", "variant": null, "birth": "7/18/2023", "parity": 1, "rec1": "777H13228", "rec2": "014H15831", "rec3": "007H17338", "rank": "R24", "rankNum": 24}, {"id": "5342", "variant": null, "birth": "8/8/2023", "parity": 1, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R22", "rankNum": 22}, {"id": "5353", "variant": null, "birth": null, "parity": 1, "rec1": "777H13228", "rec2": "014H15831", "rec3": "007H17338", "rank": "R26", "rankNum": 26}, {"id": "5421", "variant": null, "birth": null, "parity": 1, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R22", "rankNum": 22}, {"id": "5447", "variant": null, "birth": "11/1/2023", "parity": 1, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R24", "rankNum": 24}, {"id": "5449", "variant": null, "birth": null, "parity": 1, "rec1": "777H13228", "rec2": "014H15831", "rec3": "007H17338", "rank": "R24", "rankNum": 24}, {"id": "5518", "variant": null, "birth": "12/20/2023", "parity": 0, "rec1": "777H13228", "rec2": "007H17338", "rec3": "200H12340", "rank": "R63", "rankNum": 63}, {"id": "5526", "variant": null, "birth": null, "parity": 1, "rec1": "777H13228", "rec2": "014H15831", "rec3": "007H17338", "rank": "R28", "rankNum": 28}, {"id": "5546", "variant": null, "birth": null, "parity": 1, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R22", "rankNum": 22}, {"id": "5589", "variant": null, "birth": null, "parity": 1, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R23", "rankNum": 23}, {"id": "5590", "variant": null, "birth": null, "parity": 1, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R23", "rankNum": 23}, {"id": "5604", "variant": null, "birth": "2/24/2024", "parity": 1, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R23", "rankNum": 23}, {"id": "5610", "variant": null, "birth": "3/5/2024", "parity": 1, "rec1": "777H13228", "rec2": "507H17338", "rec3": "014H15831", "rank": "R45", "rankNum": 45}, {"id": "5627", "variant": null, "birth": "3/19/2024", "parity": 1, "rec1": "777H13228", "rec2": "014H15831", "rec3": "007H17338", "rank": "R25", "rankNum": 25}, {"id": "5653", "variant": null, "birth": "4/21/2024", "parity": 1, "rec1": "777H13228", "rec2": "507H17338", "rec3": "014H15831", "rank": "R44", "rankNum": 44}, {"id": "5661", "variant": null, "birth": "4/29/2024", "parity": 1, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R20", "rankNum": 20}, {"id": "5672", "variant": null, "birth": "5/20/2024", "parity": 1, "rec1": "777H13228", "rec2": "014H15831", "rec3": "007H17338", "rank": "R24", "rankNum": 24}, {"id": "5674", "variant": null, "birth": "5/22/2024", "parity": 0, "rec1": "777H13228", "rec2": "777H13308", "rec3": "007H17338", "rank": "R59", "rankNum": 59}, {"id": "5689", "variant": null, "birth": "6/11/2024", "parity": 1, "rec1": "777H13228", "rec2": "507H17338", "rec3": "014H15831", "rank": "R39", "rankNum": 39}, {"id": "5693", "variant": null, "birth": "6/13/2024", "parity": 0, "rec1": "777H13228", "rec2": "777H13308", "rec3": "007H17338", "rank": "R59", "rankNum": 59}, {"id": "5698", "variant": null, "birth": "6/18/2024", "parity": 1, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R50", "rankNum": 50}, {"id": "5726", "variant": null, "birth": "7/9/2024", "parity": 0, "rec1": "777H13228", "rec2": "777H13308", "rec3": "007H17338", "rank": "R56", "rankNum": 56}, {"id": "5727", "variant": null, "birth": "7/9/2024", "parity": 0, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R54", "rankNum": 54}, {"id": "5730", "variant": null, "birth": "7/12/2024", "parity": 0, "rec1": "777H13228", "rec2": "507H17338", "rec3": "200H12340", "rank": "R49", "rankNum": 49}, {"id": "5735", "variant": null, "birth": "7/15/2024", "parity": 0, "rec1": "777H13228", "rec2": "007H17338", "rec3": "200H12340", "rank": "R61", "rankNum": 61}, {"id": "5737", "variant": null, "birth": "7/17/2024", "parity": 0, "rec1": "777H13228", "rec2": "777H13308", "rec3": "007H17338", "rank": "R58", "rankNum": 58}, {"id": "5755", "variant": null, "birth": "8/1/2024", "parity": 0, "rec1": "777H13228", "rec2": "777H13308", "rec3": "007H17338", "rank": "R58", "rankNum": 58}, {"id": "5774", "variant": null, "birth": "8/11/2024", "parity": 0, "rec1": "777H13228", "rec2": "507H17338", "rec3": "200H12340", "rank": "R50", "rankNum": 50}, {"id": "5775", "variant": null, "birth": "8/12/2024", "parity": 1, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R54", "rankNum": 54}, {"id": "5776", "variant": null, "birth": "8/12/2024", "parity": 0, "rec1": "777H13228", "rec2": "507H17338", "rec3": "200H12340", "rank": "R49", "rankNum": 49}, {"id": "5777", "variant": null, "birth": "8/14/2024", "parity": 1, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R52", "rankNum": 52}, {"id": "5778", "variant": null, "birth": "8/14/2024", "parity": 1, "rec1": "777H13228", "rec2": "507H17338", "rec3": "007H16966", "rank": "R79", "rankNum": 79}, {"id": "5786", "variant": null, "birth": "8/18/2024", "parity": 0, "rec1": "777H13228", "rec2": "014H15831", "rec3": "007H17338", "rank": "R28", "rankNum": 28}, {"id": "5797", "variant": null, "birth": "8/25/2024", "parity": 0, "rec1": "777H13228", "rec2": "007H17338", "rec3": "200H12340", "rank": "R65", "rankNum": 65}, {"id": "5807", "variant": null, "birth": "8/31/2024", "parity": 0, "rec1": "777H13228", "rec2": "777H13308", "rec3": "007H17338", "rank": "R55", "rankNum": 55}, {"id": "5809", "variant": null, "birth": "9/2/2024", "parity": 0, "rec1": "777H13228", "rec2": "507H17338", "rec3": "200H12340", "rank": "R50", "rankNum": 50}, {"id": "5852", "variant": null, "birth": "10/5/2024", "parity": 0, "rec1": "777H13228", "rec2": "777H13308", "rec3": "007H16966", "rank": "R91", "rankNum": 91}, {"id": "5868", "variant": null, "birth": "10/15/2024", "parity": 0, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R51", "rankNum": 51}, {"id": "5877", "variant": null, "birth": "10/19/2024", "parity": 0, "rec1": "777H13228", "rec2": "007H17338", "rec3": "200H12340", "rank": "R64", "rankNum": 64}, {"id": "5884", "variant": null, "birth": "10/26/2024", "parity": 0, "rec1": "777H13228", "rec2": "007H17338", "rec3": "200H12340", "rank": "R68", "rankNum": 68}, {"id": "5893", "variant": null, "birth": "11/2/2024", "parity": 0, "rec1": "777H13228", "rec2": "007H16966", "rec3": "200H12340", "rank": "R94", "rankNum": 94}, {"id": "5900", "variant": null, "birth": "11/6/2024", "parity": 0, "rec1": "777H13228", "rec2": "777H13308", "rec3": "007H17338", "rank": "R56", "rankNum": 56}, {"id": "5903", "variant": null, "birth": "11/9/2024", "parity": 0, "rec1": "777H13228", "rec2": "007H17338", "rec3": "200H12340", "rank": "R60", "rankNum": 60}, {"id": "5906", "variant": null, "birth": "11/10/2024", "parity": 0, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R54", "rankNum": 54}, {"id": "5909", "variant": null, "birth": "11/11/2024", "parity": 0, "rec1": "777H13228", "rec2": "507H17338", "rec3": "007H16966", "rank": "R77", "rankNum": 77}, {"id": "5915", "variant": null, "birth": "11/13/2024", "parity": 0, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R50", "rankNum": 50}, {"id": "5917", "variant": null, "birth": "11/13/2024", "parity": 0, "rec1": "777H13228", "rec2": "007H17338", "rec3": "200H12340", "rank": "R69", "rankNum": 69}, {"id": "5919", "variant": null, "birth": "11/14/2024", "parity": 0, "rec1": "777H13228", "rec2": "507H17338", "rec3": "007H16966", "rank": "R75", "rankNum": 75}, {"id": "5920", "variant": null, "birth": "11/16/2024", "parity": 0, "rec1": "777H13228", "rec2": "007H17338", "rec3": "200H12340", "rank": "R66", "rankNum": 66}, {"id": "5949", "variant": null, "birth": "12/17/2024", "parity": 0, "rec1": "777H13228", "rec2": "777H13308", "rec3": "007H16966", "rank": "R97", "rankNum": 97}, {"id": "5958", "variant": null, "birth": "1/9/2025", "parity": 0, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R52", "rankNum": 52}, {"id": "5959", "variant": null, "birth": "12/28/2024", "parity": 0, "rec1": "777H13228", "rec2": "507H17338", "rec3": "200H12340", "rank": "R49", "rankNum": 49}, {"id": "5963", "variant": null, "birth": "1/1/2025", "parity": 0, "rec1": "777H13228", "rec2": "777H13308", "rec3": "007H17338", "rank": "R60", "rankNum": 60}, {"id": "5964", "variant": null, "birth": "1/2/2025", "parity": 0, "rec1": "777H13228", "rec2": "507H17338", "rec3": "200H12340", "rank": "R48", "rankNum": 48}, {"id": "5977", "variant": null, "birth": "1/16/2025", "parity": 0, "rec1": "777H13228", "rec2": "007H17338", "rec3": "200H12340", "rank": "R60", "rankNum": 60}, {"id": "5991", "variant": null, "birth": "2/1/2025", "parity": 0, "rec1": "777H13228", "rec2": "777H13308", "rec3": "007H17338", "rank": "R57", "rankNum": 57}, {"id": "5993", "variant": null, "birth": "2/2/2025", "parity": 0, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R52", "rankNum": 52}, {"id": "5994", "variant": null, "birth": "2/3/2025", "parity": 0, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R50", "rankNum": 50}, {"id": "5996", "variant": null, "birth": "2/5/2025", "parity": 0, "rec1": "777H13228", "rec2": "007H16966", "rec3": "014H15831", "rank": "R98", "rankNum": 98}, {"id": "5999", "variant": null, "birth": "2/7/2025", "parity": 0, "rec1": "777H13228", "rec2": "777H13308", "rec3": "007H16966", "rank": "R79", "rankNum": 79}, {"id": "6005", "variant": null, "birth": "2/10/2025", "parity": 0, "rec1": "777H13228", "rec2": "007H17338", "rec3": "200H12340", "rank": "R69", "rankNum": 69}, {"id": "6013", "variant": null, "birth": "2/14/2025", "parity": 0, "rec1": "777H13228", "rec2": "777H13308", "rec3": "007H17338", "rank": "R60", "rankNum": 60}, {"id": "6078", "variant": null, "birth": "4/9/2025", "parity": 0, "rec1": "777H13228", "rec2": "007H16966", "rec3": "200H12340", "rank": "R96", "rankNum": 96}, {"id": "6147", "variant": null, "birth": "6/11/2025", "parity": 0, "rec1": "777H13228", "rec2": "777H13308", "rec3": "007H16966", "rank": "R77", "rankNum": 77}, {"id": "6175", "variant": null, "birth": "7/4/2025", "parity": 0, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R54", "rankNum": 54}, {"id": "6206", "variant": null, "birth": "7/16/2025", "parity": 0, "rec1": "777H13228", "rec2": "777H13308", "rec3": "007H17338", "rank": "R58", "rankNum": 58}, {"id": "6216", "variant": null, "birth": null, "parity": null, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R50", "rankNum": 50}, {"id": "6225", "variant": null, "birth": "7/24/2025", "parity": 0, "rec1": "777H13228", "rec2": "777H13308", "rec3": "007H16966", "rank": "R81", "rankNum": 81}, {"id": "6250", "variant": null, "birth": "8/12/2025", "parity": 0, "rec1": "777H13228", "rec2": "507H17338", "rec3": "014H15831", "rank": "R79", "rankNum": 79}, {"id": "6271", "variant": null, "birth": "8/26/2025", "parity": 0, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R54", "rankNum": 54}, {"id": "6287", "variant": null, "birth": "9/10/2025", "parity": 0, "rec1": "777H13228", "rec2": "777H13308", "rec3": "007H16966", "rank": "R92", "rankNum": 92}, {"id": "6290", "variant": null, "birth": "9/12/2025", "parity": 0, "rec1": "777H13228", "rec2": "777H13308", "rec3": "007H16966", "rank": "R91", "rankNum": 91}, {"id": "6305", "variant": null, "birth": "9/22/2025", "parity": 0, "rec1": "777H13228", "rec2": "007H17338", "rec3": "200H12340", "rank": "R66", "rankNum": 66}, {"id": "6308", "variant": null, "birth": null, "parity": null, "rec1": "777H13228", "rec2": "007H17338", "rec3": "200H12340", "rank": "R69", "rankNum": 69}, {"id": "6347", "variant": null, "birth": "10/21/2025", "parity": 0, "rec1": "777H13228", "rec2": "507H17338", "rec3": "200H12340", "rank": "R48", "rankNum": 48}, {"id": "6373", "variant": null, "birth": null, "parity": null, "rec1": "777H13228", "rec2": "007H16966", "rec3": "200H12340", "rank": "R97", "rankNum": 97}, {"id": "6386", "variant": null, "birth": "11/11/2025", "parity": 0, "rec1": "777H13228", "rec2": "507H17338", "rec3": "200H12340", "rank": "R48", "rankNum": 48}, {"id": "6456", "variant": null, "birth": "12/22/2025", "parity": 0, "rec1": "777H13228", "rec2": "777H13308", "rec3": "007H17338", "rank": "R57", "rankNum": 57}, {"id": "6459", "variant": null, "birth": null, "parity": null, "rec1": "777H13228", "rec2": "507H17338", "rec3": "200H12340", "rank": "R49", "rankNum": 49}, {"id": "6469", "variant": null, "birth": "1/1/2026", "parity": 0, "rec1": "777H13228", "rec2": "777H13308", "rec3": "007H17338", "rank": "R57", "rankNum": 57}, {"id": "6484", "variant": null, "birth": "1/10/2026", "parity": 0, "rec1": "777H13228", "rec2": "007H17338", "rec3": "200H12340", "rank": "R64", "rankNum": 64}, {"id": "6487", "variant": null, "birth": "1/11/2026", "parity": 0, "rec1": "777H13228", "rec2": "007H17338", "rec3": "200H12340", "rank": "R64", "rankNum": 64}, {"id": "6501", "variant": null, "birth": "1/17/2026", "parity": 0, "rec1": "777H13228", "rec2": "007H17338", "rec3": "007H16966", "rank": "R71", "rankNum": 71}, {"id": "6535", "variant": null, "birth": "2/12/2026", "parity": 0, "rec1": "777H13228", "rec2": "007H17338", "rec3": "200H12340", "rank": "R62", "rankNum": 62}, {"id": "6546", "variant": null, "birth": "2/18/2026", "parity": 0, "rec1": "777H13228", "rec2": "777H13308", "rec3": "007H17338", "rank": "R57", "rankNum": 57}, {"id": "6557", "variant": null, "birth": "3/6/2026", "parity": 0, "rec1": "777H13228", "rec2": "507H17338", "rec3": "014H15831", "rank": "R78", "rankNum": 78}, {"id": "6563", "variant": null, "birth": "3/9/2026", "parity": 0, "rec1": "777H13228", "rec2": "007H17338", "rec3": "200H12340", "rank": "R67", "rankNum": 67}, {"id": "6570", "variant": null, "birth": "3/9/2026", "parity": 0, "rec1": "777H13228", "rec2": "507H17338", "rec3": "007H16966", "rank": "R76", "rankNum": 76}, {"id": "6591", "variant": null, "birth": "3/29/2026", "parity": 0, "rec1": "777H13228", "rec2": "007H17338", "rec3": "200H12340", "rank": "R61", "rankNum": 61}, {"id": "6628", "variant": null, "birth": "5/13/2026", "parity": 0, "rec1": "777H13228", "rec2": "777H13308", "rec3": "007H16966", "rank": "R91", "rankNum": 91}, {"id": "6643", "variant": null, "birth": "5/24/2026", "parity": 0, "rec1": "777H13228", "rec2": "200H12340", "rec3": "007H17338", "rank": "R53", "rankNum": 53}, {"id": "6652", "variant": null, "birth": "5/31/2026", "parity": 0, "rec1": "777H13228", "rec2": "007H17338", "rec3": "200H12340", "rank": "R64", "rankNum": 64}, {"id": "6658", "variant": null, "birth": "6/4/2026", "parity": 0, "rec1": "777H13228", "rec2": "507H17338", "rec3": "007H16966", "rank": "R73", "rankNum": 73}, {"id": "6659", "variant": null, "birth": "6/4/2026", "parity": 0, "rec1": "777H13228", "rec2": "007H17338", "rec3": "007H16966", "rank": "R73", "rankNum": 73}, {"id": "1262", "variant": null, "birth": "10/23/2023", "parity": 1, "rec1": "777H13308", "rec2": "507H17338", "rec3": "200H12340", "rank": "R44", "rankNum": 44}, {"id": "1465", "variant": null, "birth": "1/7/2023", "parity": 1, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R41", "rankNum": 41}, {"id": "1764", "variant": null, "birth": "10/18/2023", "parity": 1, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R39", "rankNum": 39}, {"id": "1879", "variant": null, "birth": "11/23/2023", "parity": 1, "rec1": "777H13308", "rec2": "007H16966", "rec3": "007H17338", "rank": "R64", "rankNum": 64}, {"id": "2122", "variant": null, "birth": "1/22/2024", "parity": 1, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R45", "rankNum": 45}, {"id": "2198", "variant": null, "birth": "9/9/2023", "parity": 1, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R37", "rankNum": 37}, {"id": "2293", "variant": null, "birth": "11/6/2023", "parity": 1, "rec1": "777H13308", "rec2": "507H17338", "rec3": "007H16966", "rank": "R47", "rankNum": 47}, {"id": "2462", "variant": null, "birth": null, "parity": 1, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R38", "rankNum": 38}, {"id": "2561", "variant": null, "birth": "1/14/2024", "parity": 1, "rec1": "777H13308", "rec2": "507H17338", "rec3": "007H16966", "rank": "R93", "rankNum": 93}, {"id": "3327", "variant": null, "birth": "6/10/2019", "parity": 5, "rec1": "777H13308", "rec2": "507H17338", "rec3": "200H12340", "rank": "R39", "rankNum": 39}, {"id": "3665", "variant": null, "birth": "3/16/2020", "parity": 4, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R39", "rankNum": 39}, {"id": "3692", "variant": null, "birth": "2/2/2023", "parity": 1, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R33", "rankNum": 33}, {"id": "3757", "variant": null, "birth": "6/4/2020", "parity": 4, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R42", "rankNum": 42}, {"id": "3935", "variant": null, "birth": "10/26/2020", "parity": 4, "rec1": "777H13308", "rec2": "507H17338", "rec3": "007H16966", "rank": "R47", "rankNum": 47}, {"id": "3936", "variant": null, "birth": "10/27/2020", "parity": 4, "rec1": "777H13308", "rec2": "777H13228", "rec3": "007H17338", "rank": "R29", "rankNum": 29}, {"id": "3954", "variant": null, "birth": "11/17/2020", "parity": 4, "rec1": "777H13308", "rec2": "777H13228", "rec3": "007H17338", "rank": "R30", "rankNum": 30}, {"id": "4019", "variant": null, "birth": "12/28/2020", "parity": 4, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R32", "rankNum": 32}, {"id": "4085", "variant": null, "birth": "2/13/2021", "parity": 3, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R42", "rankNum": 42}, {"id": "4112", "variant": null, "birth": "3/6/2021", "parity": 3, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R31", "rankNum": 31}, {"id": "4140", "variant": null, "birth": "3/29/2021", "parity": 3, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R36", "rankNum": 36}, {"id": "4150", "variant": null, "birth": "4/3/2021", "parity": 3, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R35", "rankNum": 35}, {"id": "4195", "variant": null, "birth": "5/5/2021", "parity": 3, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R33", "rankNum": 33}, {"id": "4199", "variant": null, "birth": "5/7/2021", "parity": 3, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R31", "rankNum": 31}, {"id": "4200", "variant": null, "birth": "5/7/2021", "parity": 1, "rec1": "777H13308", "rec2": "777H13228", "rec3": "007H17338", "rank": "R33", "rankNum": 33}, {"id": "4202", "variant": null, "birth": "5/8/2021", "parity": 3, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R36", "rankNum": 36}, {"id": "4230", "variant": null, "birth": "5/30/2021", "parity": 3, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R34", "rankNum": 34}, {"id": "4236", "variant": null, "birth": "6/3/2021", "parity": 4, "rec1": "777H13308", "rec2": "777H13228", "rec3": "200H12340", "rank": "R32", "rankNum": 32}, {"id": "4248", "variant": null, "birth": "6/8/2021", "parity": 3, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R36", "rankNum": 36}, {"id": "4275", "variant": null, "birth": "6/22/2021", "parity": 3, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R38", "rankNum": 38}, {"id": "4293", "variant": null, "birth": "7/4/2021", "parity": 3, "rec1": "777H13308", "rec2": "007H16966", "rec3": "007H17338", "rank": "R63", "rankNum": 63}, {"id": "4302", "variant": null, "birth": "7/8/2021", "parity": 3, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R31", "rankNum": 31}, {"id": "4314", "variant": null, "birth": "7/14/2021", "parity": 3, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R33", "rankNum": 33}, {"id": "4331", "variant": null, "birth": "7/25/2021", "parity": 2, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R32", "rankNum": 32}, {"id": "4334", "variant": null, "birth": "7/27/2021", "parity": 3, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R35", "rankNum": 35}, {"id": "4360", "variant": null, "birth": "8/20/2021", "parity": 3, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R35", "rankNum": 35}, {"id": "4363", "variant": null, "birth": "8/21/2021", "parity": 3, "rec1": "777H13308", "rec2": "777H13228", "rec3": "007H16966", "rank": "R56", "rankNum": 56}, {"id": "4432", "variant": null, "birth": "10/11/2021", "parity": 3, "rec1": "777H13308", "rec2": "507H17338", "rec3": "200H12340", "rank": "R44", "rankNum": 44}, {"id": "4455", "variant": null, "birth": "10/21/2021", "parity": 3, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R35", "rankNum": 35}, {"id": "4554", "variant": null, "birth": "1/4/2022", "parity": 3, "rec1": "777H13308", "rec2": "507H17338", "rec3": "200H12340", "rank": "R40", "rankNum": 40}, {"id": "4579", "variant": null, "birth": "1/19/2022", "parity": 3, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R35", "rankNum": 35}, {"id": "4582", "variant": null, "birth": "1/21/2022", "parity": 3, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R45", "rankNum": 45}, {"id": "4612", "variant": null, "birth": "2/8/2022", "parity": 2, "rec1": "777H13308", "rec2": "777H13228", "rec3": "007H17338", "rank": "R30", "rankNum": 30}, {"id": "4615", "variant": null, "birth": "2/9/2022", "parity": 2, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R39", "rankNum": 39}, {"id": "4626", "variant": null, "birth": "2/18/2022", "parity": 3, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R42", "rankNum": 42}, {"id": "4627", "variant": null, "birth": "2/19/2022", "parity": 2, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R31", "rankNum": 31}, {"id": "4645", "variant": null, "birth": "3/6/2022", "parity": 2, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R43", "rankNum": 43}, {"id": "4667", "variant": null, "birth": "3/19/2022", "parity": 3, "rec1": "777H13308", "rec2": "777H13228", "rec3": "007H17338", "rank": "R29", "rankNum": 29}, {"id": "4682", "variant": null, "birth": "3/27/2022", "parity": 3, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R43", "rankNum": 43}, {"id": "4689", "variant": null, "birth": "3/29/2022", "parity": 3, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R37", "rankNum": 37}, {"id": "4693", "variant": null, "birth": "4/1/2022", "parity": 3, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R41", "rankNum": 41}, {"id": "4694", "variant": null, "birth": "4/1/2022", "parity": 3, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R36", "rankNum": 36}, {"id": "4699", "variant": null, "birth": "4/4/2022", "parity": 2, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R30", "rankNum": 30}, {"id": "4740", "variant": null, "birth": "5/9/2022", "parity": 2, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R35", "rankNum": 35}, {"id": "4746", "variant": null, "birth": "5/15/2022", "parity": 2, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R42", "rankNum": 42}, {"id": "4748", "variant": null, "birth": "5/20/2022", "parity": 2, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R38", "rankNum": 38}, {"id": "4768", "variant": null, "birth": "6/11/2022", "parity": 2, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R35", "rankNum": 35}, {"id": "4799", "variant": null, "birth": "7/4/2022", "parity": 2, "rec1": "777H13308", "rec2": "507H17338", "rec3": "200H12340", "rank": "R45", "rankNum": 45}, {"id": "4817", "variant": null, "birth": "7/13/2022", "parity": 2, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R45", "rankNum": 45}, {"id": "4821", "variant": null, "birth": "7/17/2022", "parity": 2, "rec1": "777H13308", "rec2": "507H17338", "rec3": "200H12340", "rank": "R42", "rankNum": 42}, {"id": "4833", "variant": null, "birth": "7/26/2022", "parity": 2, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R43", "rankNum": 43}, {"id": "4844", "variant": null, "birth": "8/1/2022", "parity": 2, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R38", "rankNum": 38}, {"id": "4867", "variant": null, "birth": "8/20/2022", "parity": 2, "rec1": "777H13308", "rec2": "507H17338", "rec3": "007H16966", "rank": "R47", "rankNum": 47}, {"id": "4883", "variant": null, "birth": "8/29/2022", "parity": 2, "rec1": "777H13308", "rec2": "507H17338", "rec3": "007H16966", "rank": "R82", "rankNum": 82}, {"id": "4894", "variant": null, "birth": "9/5/2022", "parity": 2, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R44", "rankNum": 44}, {"id": "4929", "variant": null, "birth": "10/11/2022", "parity": 2, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R46", "rankNum": 46}, {"id": "4941", "variant": null, "birth": "10/19/2022", "parity": 2, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R33", "rankNum": 33}, {"id": "4952", "variant": null, "birth": "10/24/2022", "parity": 2, "rec1": "777H13308", "rec2": "007H16966", "rec3": "007H17338", "rank": "R72", "rankNum": 72}, {"id": "4963", "variant": null, "birth": "11/5/2022", "parity": 2, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R37", "rankNum": 37}, {"id": "4974", "variant": null, "birth": "11/23/2022", "parity": 2, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R34", "rankNum": 34}, {"id": "4978", "variant": null, "birth": "11/24/2022", "parity": 2, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R46", "rankNum": 46}, {"id": "5017", "variant": null, "birth": "12/29/2022", "parity": 2, "rec1": "777H13308", "rec2": "507H17338", "rec3": "007H16966", "rank": "R83", "rankNum": 83}, {"id": "5058", "variant": null, "birth": "1/24/2023", "parity": 1, "rec1": "777H13308", "rec2": "007H16966", "rec3": "007H17338", "rank": "R68", "rankNum": 68}, {"id": "5063", "variant": null, "birth": "1/29/2023", "parity": 2, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R41", "rankNum": 41}, {"id": "5089", "variant": null, "birth": "3/1/2023", "parity": 2, "rec1": "777H13308", "rec2": "777H13228", "rec3": "007H17338", "rank": "R29", "rankNum": 29}, {"id": "5091", "variant": null, "birth": "3/2/2023", "parity": 1, "rec1": "777H13308", "rec2": "777H13228", "rec3": "007H17338", "rank": "R30", "rankNum": 30}, {"id": "5092", "variant": null, "birth": "3/2/2023", "parity": 2, "rec1": "777H13308", "rec2": "777H13228", "rec3": "007H17338", "rank": "R29", "rankNum": 29}, {"id": "5108", "variant": null, "birth": "3/14/2023", "parity": 2, "rec1": "777H13308", "rec2": "507H17338", "rec3": "007H16966", "rank": "R47", "rankNum": 47}, {"id": "5142", "variant": null, "birth": null, "parity": 2, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R33", "rankNum": 33}, {"id": "5146", "variant": null, "birth": "4/9/2023", "parity": 1, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R39", "rankNum": 39}, {"id": "5163", "variant": null, "birth": "4/20/2023", "parity": 2, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R36", "rankNum": 36}, {"id": "5169", "variant": null, "birth": null, "parity": 2, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R40", "rankNum": 40}, {"id": "5173", "variant": null, "birth": null, "parity": null, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R32", "rankNum": 32}, {"id": "5196", "variant": null, "birth": "5/9/2023", "parity": 1, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R43", "rankNum": 43}, {"id": "5258", "variant": null, "birth": "6/22/2023", "parity": 1, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R43", "rankNum": 43}, {"id": "5306", "variant": null, "birth": "7/14/2023", "parity": 1, "rec1": "777H13308", "rec2": "507H17338", "rec3": "200H12340", "rank": "R44", "rankNum": 44}, {"id": "5321", "variant": null, "birth": null, "parity": 1, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R37", "rankNum": 37}, {"id": "5330", "variant": null, "birth": "8/1/2023", "parity": 1, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R42", "rankNum": 42}, {"id": "5351", "variant": null, "birth": "8/17/2023", "parity": 1, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R34", "rankNum": 34}, {"id": "5357", "variant": null, "birth": "8/21/2023", "parity": 1, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R34", "rankNum": 34}, {"id": "5370", "variant": null, "birth": "8/26/2023", "parity": 1, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R38", "rankNum": 38}, {"id": "5396", "variant": null, "birth": "9/11/2023", "parity": 1, "rec1": "777H13308", "rec2": "777H13228", "rec3": "007H17338", "rank": "R29", "rankNum": 29}, {"id": "5416", "variant": null, "birth": "9/27/2023", "parity": 1, "rec1": "777H13308", "rec2": "007H16966", "rec3": "007H17338", "rank": "R61", "rankNum": 61}, {"id": "5422", "variant": null, "birth": "10/11/2024", "parity": 1, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R34", "rankNum": 34}, {"id": "5423", "variant": null, "birth": null, "parity": 1, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R39", "rankNum": 39}, {"id": "5428", "variant": null, "birth": null, "parity": 1, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R36", "rankNum": 36}, {"id": "5435", "variant": null, "birth": "10/22/2023", "parity": 1, "rec1": "777H13308", "rec2": "014H15831", "rec3": "007H17338", "rank": "R30", "rankNum": 30}, {"id": "5451", "variant": null, "birth": "1/4/2023", "parity": 1, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R39", "rankNum": 39}, {"id": "5466", "variant": null, "birth": null, "parity": 1, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R36", "rankNum": 36}, {"id": "5490", "variant": null, "birth": null, "parity": 1, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R31", "rankNum": 31}, {"id": "5511", "variant": null, "birth": null, "parity": 1, "rec1": "777H13308", "rec2": "507H17338", "rec3": "007H16966", "rank": "R47", "rankNum": 47}, {"id": "5525", "variant": null, "birth": null, "parity": 1, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R46", "rankNum": 46}, {"id": "5528", "variant": null, "birth": null, "parity": 1, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R47", "rankNum": 47}, {"id": "5532", "variant": null, "birth": null, "parity": 1, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R36", "rankNum": 36}, {"id": "5543", "variant": null, "birth": null, "parity": 1, "rec1": "777H13308", "rec2": "777H13228", "rec3": "007H17338", "rank": "R41", "rankNum": 41}, {"id": "5549", "variant": null, "birth": "1/11/2024", "parity": 1, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R40", "rankNum": 40}, {"id": "5562", "variant": null, "birth": null, "parity": 1, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R42", "rankNum": 42}, {"id": "5567", "variant": null, "birth": null, "parity": 1, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R41", "rankNum": 41}, {"id": "5579", "variant": null, "birth": null, "parity": 1, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R38", "rankNum": 38}, {"id": "5585", "variant": null, "birth": null, "parity": 1, "rec1": "777H13308", "rec2": "777H13228", "rec3": "007H17338", "rank": "R43", "rankNum": 43}, {"id": "5633", "variant": null, "birth": "3/25/2024", "parity": 1, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R32", "rankNum": 32}, {"id": "5635", "variant": null, "birth": "3/26/2024", "parity": 1, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R44", "rankNum": 44}, {"id": "5636", "variant": null, "birth": "3/28/2024", "parity": 1, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R32", "rankNum": 32}, {"id": "5639", "variant": null, "birth": "4/2/2024", "parity": 1, "rec1": "777H13308", "rec2": "014H15831", "rec3": "007H17338", "rank": "R40", "rankNum": 40}, {"id": "5643", "variant": null, "birth": "4/7/2024", "parity": 1, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R40", "rankNum": 40}, {"id": "5644", "variant": null, "birth": "4/7/2024", "parity": 1, "rec1": "777H13308", "rec2": "777H13228", "rec3": "007H17338", "rank": "R28", "rankNum": 28}, {"id": "5646", "variant": null, "birth": "11/16/2023", "parity": 1, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R34", "rankNum": 34}, {"id": "5681", "variant": null, "birth": "6/4/2024", "parity": 1, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R40", "rankNum": 40}, {"id": "5682", "variant": null, "birth": "6/7/2024", "parity": 1, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R32", "rankNum": 32}, {"id": "5691", "variant": null, "birth": "6/13/2024", "parity": 1, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R31", "rankNum": 31}, {"id": "5704", "variant": null, "birth": "6/23/2024", "parity": 1, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R44", "rankNum": 44}, {"id": "5716", "variant": null, "birth": "7/1/2024", "parity": 0, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R70", "rankNum": 70}, {"id": "5728", "variant": null, "birth": "7/10/2024", "parity": 1, "rec1": "777H13308", "rec2": "507H17338", "rec3": "007H16966", "rank": "R59", "rankNum": 59}, {"id": "5733", "variant": null, "birth": "7/14/2024", "parity": 1, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R34", "rankNum": 34}, {"id": "5734", "variant": null, "birth": "7/15/2024", "parity": 1, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R37", "rankNum": 37}, {"id": "5746", "variant": null, "birth": "7/24/2024", "parity": 0, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R68", "rankNum": 68}, {"id": "5749", "variant": null, "birth": "7/26/2024", "parity": 0, "rec1": "777H13308", "rec2": "507H17338", "rec3": "200H12340", "rank": "R74", "rankNum": 74}, {"id": "5751", "variant": null, "birth": "7/28/2024", "parity": 0, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R78", "rankNum": 78}, {"id": "5756", "variant": null, "birth": "8/1/2024", "parity": 0, "rec1": "777H13308", "rec2": "507H17338", "rec3": "007H16966", "rank": "R81", "rankNum": 81}, {"id": "5757", "variant": null, "birth": "8/2/2024", "parity": 0, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R67", "rankNum": 67}, {"id": "5759", "variant": null, "birth": "8/3/2024", "parity": 0, "rec1": "777H13308", "rec2": "777H13228", "rec3": "007H17338", "rank": "R75", "rankNum": 75}, {"id": "5763", "variant": null, "birth": "8/5/2024", "parity": 0, "rec1": "777H13308", "rec2": "507H17338", "rec3": "007H16966", "rank": "R76", "rankNum": 76}, {"id": "5795", "variant": null, "birth": "8/24/2024", "parity": 0, "rec1": "777H13308", "rec2": "507H17338", "rec3": "007H16966", "rank": "R75", "rankNum": 75}, {"id": "5796", "variant": null, "birth": "8/24/2024", "parity": 0, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R70", "rankNum": 70}, {"id": "5808", "variant": null, "birth": "8/31/2024", "parity": 0, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R66", "rankNum": 66}, {"id": "5816", "variant": null, "birth": "9/7/2024", "parity": 0, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R78", "rankNum": 78}, {"id": "5818", "variant": null, "birth": "9/8/2024", "parity": 0, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R77", "rankNum": 77}, {"id": "5890", "variant": null, "birth": "10/29/2024", "parity": 0, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R77", "rankNum": 77}, {"id": "5908", "variant": null, "birth": "11/10/2024", "parity": 0, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R65", "rankNum": 65}, {"id": "5931", "variant": null, "birth": "11/27/2024", "parity": 0, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R71", "rankNum": 71}, {"id": "5933", "variant": null, "birth": "11/28/2024", "parity": 0, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R66", "rankNum": 66}, {"id": "5942", "variant": null, "birth": "12/7/2024", "parity": 0, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R78", "rankNum": 78}, {"id": "5947", "variant": null, "birth": "12/14/2024", "parity": 0, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R79", "rankNum": 79}, {"id": "5953", "variant": null, "birth": "12/22/2024", "parity": 0, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R77", "rankNum": 77}, {"id": "5954", "variant": null, "birth": "12/23/2024", "parity": 0, "rec1": "777H13308", "rec2": "777H13228", "rec3": "007H17338", "rank": "R74", "rankNum": 74}, {"id": "5990", "variant": null, "birth": "1/29/2025", "parity": 0, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R68", "rankNum": 68}, {"id": "5992", "variant": null, "birth": "2/1/2025", "parity": 0, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R76", "rankNum": 76}, {"id": "5998", "variant": null, "birth": "2/6/2025", "parity": 0, "rec1": "777H13308", "rec2": "777H13228", "rec3": "014H15831", "rank": "R82", "rankNum": 82}, {"id": "6003", "variant": null, "birth": "2/10/2025", "parity": 0, "rec1": "777H13308", "rec2": "507H17338", "rec3": "007H16966", "rank": "R84", "rankNum": 84}, {"id": "6004", "variant": null, "birth": "2/10/2025", "parity": 0, "rec1": "777H13308", "rec2": "007H17338", "rec3": "007H16966", "rank": "R72", "rankNum": 72}, {"id": "6010", "variant": null, "birth": "2/12/2025", "parity": 0, "rec1": "777H13308", "rec2": "507H17338", "rec3": "007H16966", "rank": "R79", "rankNum": 79}, {"id": "6011", "variant": null, "birth": "2/13/2025", "parity": 0, "rec1": "777H13308", "rec2": "777H13228", "rec3": "007H16966", "rank": "R78", "rankNum": 78}, {"id": "6023", "variant": null, "birth": "2/23/2025", "parity": 0, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R66", "rankNum": 66}, {"id": "6031", "variant": null, "birth": "3/3/2025", "parity": 0, "rec1": "777H13308", "rec2": "507H17338", "rec3": "007H16966", "rank": "R94", "rankNum": 94}, {"id": "6033", "variant": null, "birth": "3/5/2025", "parity": 0, "rec1": "777H13308", "rec2": "007H16966", "rec3": "007H17338", "rank": "R97", "rankNum": 97}, {"id": "6049", "variant": null, "birth": "3/16/2025", "parity": 0, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R77", "rankNum": 77}, {"id": "6058", "variant": null, "birth": "3/23/2025", "parity": 0, "rec1": "777H13308", "rec2": "007H17338", "rec3": "007H16966", "rank": "R72", "rankNum": 72}, {"id": "6060", "variant": null, "birth": "3/23/2025", "parity": 0, "rec1": "777H13308", "rec2": "007H16966", "rec3": "014H15831", "rank": "R96", "rankNum": 96}, {"id": "6089", "variant": null, "birth": "4/20/2025", "parity": 0, "rec1": "777H13308", "rec2": "007H16966", "rec3": "007H17338", "rank": "R96", "rankNum": 96}, {"id": "6093", "variant": null, "birth": null, "parity": null, "rec1": "777H13308", "rec2": "507H17338", "rec3": "007H16966", "rank": "R94", "rankNum": 94}, {"id": "6095", "variant": null, "birth": "4/25/2025", "parity": 0, "rec1": "777H13308", "rec2": "007H16966", "rec3": "007H17338", "rank": "R92", "rankNum": 92}, {"id": "6099", "variant": null, "birth": "4/29/2025", "parity": 0, "rec1": "777H13308", "rec2": "507H17338", "rec3": "007H16966", "rank": "R78", "rankNum": 78}, {"id": "6112", "variant": null, "birth": "5/13/2025", "parity": 0, "rec1": "777H13308", "rec2": "007H16966", "rec3": "007H17338", "rank": "R97", "rankNum": 97}, {"id": "6116", "variant": null, "birth": "5/21/2025", "parity": 0, "rec1": "777H13308", "rec2": "507H17338", "rec3": "007H16966", "rank": "R78", "rankNum": 78}, {"id": "6117", "variant": null, "birth": "5/21/2025", "parity": 0, "rec1": "777H13308", "rec2": "507H17338", "rec3": "007H16966", "rank": "R76", "rankNum": 76}, {"id": "6124", "variant": null, "birth": "5/30/2025", "parity": 0, "rec1": "777H13308", "rec2": "007H16966", "rec3": "014H15831", "rank": "R95", "rankNum": 95}, {"id": "6133", "variant": null, "birth": "6/4/2025", "parity": 0, "rec1": "777H13308", "rec2": "777H13228", "rec3": "007H17338", "rank": "R75", "rankNum": 75}, {"id": "6149", "variant": null, "birth": null, "parity": null, "rec1": "777H13308", "rec2": "507H17338", "rec3": "200H12340", "rank": "R76", "rankNum": 76}, {"id": "6155", "variant": null, "birth": "6/16/2025", "parity": 0, "rec1": "777H13308", "rec2": "007H16966", "rec3": "007H17338", "rank": "R99", "rankNum": 99}, {"id": "6156", "variant": null, "birth": "6/17/2025", "parity": 0, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R65", "rankNum": 65}, {"id": "6161", "variant": null, "birth": "6/20/2025", "parity": 0, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R69", "rankNum": 69}, {"id": "6164", "variant": null, "birth": "6/22/2025", "parity": 0, "rec1": "777H13308", "rec2": "007H16966", "rec3": "007H17338", "rank": "R99", "rankNum": 99}, {"id": "6172", "variant": null, "birth": "7/3/2025", "parity": 0, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R68", "rankNum": 68}, {"id": "6176", "variant": null, "birth": "7/5/2025", "parity": 0, "rec1": "777H13308", "rec2": "007H16966", "rec3": "007H17338", "rank": "R97", "rankNum": 97}, {"id": "6179", "variant": null, "birth": "7/5/2025", "parity": 0, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R77", "rankNum": 77}, {"id": "6182", "variant": null, "birth": "7/8/2025", "parity": 0, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R80", "rankNum": 80}, {"id": "6188", "variant": null, "birth": "7/11/2025", "parity": 0, "rec1": "777H13308", "rec2": "507H17338", "rec3": "007H16966", "rank": "R81", "rankNum": 81}, {"id": "6189", "variant": null, "birth": "7/11/2025", "parity": 0, "rec1": "777H13308", "rec2": "014H15831", "rec3": "007H16966", "rank": "R89", "rankNum": 89}, {"id": "6203", "variant": null, "birth": "7/15/2025", "parity": 0, "rec1": "777H13308", "rec2": "777H13228", "rec3": "007H16966", "rank": "R83", "rankNum": 83}, {"id": "6208", "variant": null, "birth": "7/17/2025", "parity": 0, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R67", "rankNum": 67}, {"id": "6223", "variant": null, "birth": "7/24/2025", "parity": 0, "rec1": "777H13308", "rec2": "777H13228", "rec3": "007H17338", "rank": "R75", "rankNum": 75}, {"id": "6230", "variant": null, "birth": "7/28/2025", "parity": 0, "rec1": "777H13308", "rec2": "007H16966", "rec3": "007H17338", "rank": "R98", "rankNum": 98}, {"id": "6232", "variant": null, "birth": "7/30/2025", "parity": 0, "rec1": "777H13308", "rec2": "007H16966", "rec3": "007H17338", "rank": "R99", "rankNum": 99}, {"id": "6237", "variant": null, "birth": "8/2/2025", "parity": 0, "rec1": "777H13308", "rec2": "007H16966", "rec3": "007H17338", "rank": "R98", "rankNum": 98}, {"id": "6239", "variant": null, "birth": "8/4/2025", "parity": 0, "rec1": "777H13308", "rec2": "007H16966", "rec3": "007H17338", "rank": "R99", "rankNum": 99}, {"id": "6260", "variant": null, "birth": "8/17/2025", "parity": 0, "rec1": "777H13308", "rec2": "507H17338", "rec3": "007H16966", "rank": "R98", "rankNum": 98}, {"id": "6268", "variant": null, "birth": "8/22/2025", "parity": 0, "rec1": "777H13308", "rec2": "007H16966", "rec3": "007H17338", "rank": "R93", "rankNum": 93}, {"id": "6269", "variant": null, "birth": "8/24/2025", "parity": 0, "rec1": "777H13308", "rec2": "777H13228", "rec3": "007H17338", "rank": "R73", "rankNum": 73}, {"id": "6270", "variant": null, "birth": "8/26/2025", "parity": 0, "rec1": "777H13308", "rec2": "007H16966", "rec3": "007H17338", "rank": "R98", "rankNum": 98}, {"id": "6280", "variant": null, "birth": "9/2/2025", "parity": 0, "rec1": "777H13308", "rec2": "007H16966", "rec3": "007H17338", "rank": "R99", "rankNum": 99}, {"id": "6281", "variant": null, "birth": "9/4/2025", "parity": 0, "rec1": "777H13308", "rec2": "007H16966", "rec3": "007H17338", "rank": "R97", "rankNum": 97}, {"id": "6289", "variant": null, "birth": "9/12/2025", "parity": 0, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R70", "rankNum": 70}, {"id": "6292", "variant": null, "birth": "9/14/2025", "parity": 0, "rec1": "777H13308", "rec2": "007H16966", "rec3": "007H17338", "rank": "R92", "rankNum": 92}, {"id": "6295", "variant": null, "birth": "9/18/2025", "parity": 0, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R79", "rankNum": 79}, {"id": "6299", "variant": null, "birth": "9/21/2025", "parity": 0, "rec1": "777H13308", "rec2": "007H16966", "rec3": "007H17338", "rank": "R96", "rankNum": 96}, {"id": "6304", "variant": null, "birth": "9/22/2025", "parity": 0, "rec1": "777H13308", "rec2": "507H17338", "rec3": "007H16966", "rank": "R76", "rankNum": 76}, {"id": "6313", "variant": null, "birth": null, "parity": null, "rec1": "777H13308", "rec2": "777H13228", "rec3": "007H17338", "rank": "R73", "rankNum": 73}, {"id": "6329", "variant": null, "birth": null, "parity": null, "rec1": "777H13308", "rec2": "007H17338", "rec3": "007H16966", "rank": "R72", "rankNum": 72}, {"id": "6348", "variant": null, "birth": "10/21/2025", "parity": 0, "rec1": "777H13308", "rec2": "007H16966", "rec3": "007H17338", "rank": "R97", "rankNum": 97}, {"id": "6352", "variant": null, "birth": "10/23/2025", "parity": 0, "rec1": "777H13308", "rec2": "014H15831", "rec3": "007H16966", "rank": "R96", "rankNum": 96}, {"id": "6375", "variant": null, "birth": "11/6/2025", "parity": 0, "rec1": "777H13308", "rec2": "777H13228", "rec3": "007H17338", "rank": "R75", "rankNum": 75}, {"id": "6387", "variant": null, "birth": "11/12/2025", "parity": 0, "rec1": "777H13308", "rec2": "777H13228", "rec3": "007H17338", "rank": "R71", "rankNum": 71}, {"id": "6389", "variant": null, "birth": "11/12/2025", "parity": 0, "rec1": "777H13308", "rec2": "507H17338", "rec3": "007H16966", "rank": "R79", "rankNum": 79}, {"id": "6390", "variant": null, "birth": "11/12/2025", "parity": 0, "rec1": "777H13308", "rec2": "007H16966", "rec3": "007H17338", "rank": "R99", "rankNum": 99}, {"id": "6392", "variant": null, "birth": "11/13/2025", "parity": 0, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R71", "rankNum": 71}, {"id": "6393", "variant": null, "birth": "11/13/2025", "parity": 0, "rec1": "777H13308", "rec2": "777H13228", "rec3": "007H17338", "rank": "R74", "rankNum": 74}, {"id": "6395", "variant": null, "birth": "11/14/2025", "parity": 0, "rec1": "777H13308", "rec2": "007H16966", "rec3": "007H17338", "rank": "R98", "rankNum": 98}, {"id": "6396", "variant": null, "birth": "11/16/2025", "parity": 0, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R68", "rankNum": 68}, {"id": "6399", "variant": null, "birth": "11/17/2025", "parity": 0, "rec1": "777H13308", "rec2": "007H17338", "rec3": "007H16966", "rank": "R71", "rankNum": 71}, {"id": "6415", "variant": null, "birth": "11/25/2025", "parity": 0, "rec1": "777H13308", "rec2": "007H16966", "rec3": "007H17338", "rank": "R99", "rankNum": 99}, {"id": "6440", "variant": null, "birth": "12/14/2025", "parity": 0, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R70", "rankNum": 70}, {"id": "6452", "variant": null, "birth": "12/21/2025", "parity": 0, "rec1": "777H13308", "rec2": "777H13228", "rec3": "007H17338", "rank": "R73", "rankNum": 73}, {"id": "6461", "variant": null, "birth": "12/28/2025", "parity": 0, "rec1": "777H13308", "rec2": "007H17338", "rec3": "007H16966", "rank": "R72", "rankNum": 72}, {"id": "6474", "variant": null, "birth": "1/2/2026", "parity": 0, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R68", "rankNum": 68}, {"id": "6478", "variant": null, "birth": "1/5/2026", "parity": 0, "rec1": "777H13308", "rec2": "007H16966", "rec3": "007H17338", "rank": "R95", "rankNum": 95}, {"id": "6482", "variant": null, "birth": "1/8/2026", "parity": 0, "rec1": "777H13308", "rec2": "007H16966", "rec3": "014H15831", "rank": "R95", "rankNum": 95}, {"id": "6486", "variant": null, "birth": "1/11/2026", "parity": 0, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R76", "rankNum": 76}, {"id": "6497", "variant": null, "birth": "1/17/2026", "parity": 0, "rec1": "777H13308", "rec2": "777H13228", "rec3": "007H17338", "rank": "R74", "rankNum": 74}, {"id": "6520", "variant": null, "birth": "1/31/2026", "parity": 0, "rec1": "777H13308", "rec2": "777H13228", "rec3": "007H17338", "rank": "R74", "rankNum": 74}, {"id": "6528", "variant": null, "birth": "2/5/2026", "parity": 0, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R86", "rankNum": 86}, {"id": "6538", "variant": null, "birth": "2/14/2026", "parity": 0, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R71", "rankNum": 71}, {"id": "6565", "variant": null, "birth": "3/11/2026", "parity": 0, "rec1": "777H13308", "rec2": "507H17338", "rec3": "014H15831", "rank": "R78", "rankNum": 78}, {"id": "6566", "variant": null, "birth": "3/11/2026", "parity": 0, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R69", "rankNum": 69}, {"id": "6648", "variant": null, "birth": "5/29/2026", "parity": 0, "rec1": "777H13308", "rec2": "007H17338", "rec3": "200H12340", "rank": "R68", "rankNum": 68}];
+
+let CATTLE_DATASET = CATTLE_DATA;
+let byBase = {};
+let allIds = [];
+
+function rebuildIndex(){
+  byBase = {};
+  CATTLE_DATASET.forEach(r => {
+    if(!byBase[r.id]) byBase[r.id] = [];
+    byBase[r.id].push(r);
+  });
+  allIds = Object.keys(byBase).sort((a,b)=>a.localeCompare(b,'ja'));
+}
+rebuildIndex();
+
+const idInput = document.getElementById('idInput');
+const searchBtn = document.getElementById('searchBtn');
+const suggestList = document.getElementById('suggestList');
+const resultZone = document.getElementById('resultZone');
+const recentBlock = document.getElementById('recentBlock');
+const recentRow = document.getElementById('recentRow');
+
+let recentIds = [];
+
+async function loadRecent(){
+  try{
+    const res = await window.storage.get('recent-cattle-ids');
+    if(res && res.value){
+      recentIds = JSON.parse(res.value);
+      renderRecent();
+    }
+  }catch(e){ /* no history yet */ }
+}
+async function saveRecent(id){
+  recentIds = [id, ...recentIds.filter(x=>x!==id)].slice(0,8);
+  renderRecent();
+  try{ await window.storage.set('recent-cattle-ids', JSON.stringify(recentIds)); }
+  catch(e){ console.error('storage save failed', e); }
+}
+function renderRecent(){
+  if(recentIds.length === 0){ recentBlock.style.display='none'; return; }
+  recentBlock.style.display='block';
+  recentRow.innerHTML = recentIds.map(id=>`<button class="recent-chip" data-id="${id}">${id}</button>`).join('');
+  recentRow.querySelectorAll('.recent-chip').forEach(btn=>{
+    btn.addEventListener('click', ()=>{ idInput.value = btn.dataset.id; runSearch(); });
+  });
+}
+
+function updateSuggestions(){
+  const q = idInput.value.trim();
+  suggestList.innerHTML = '';
+  if(q.length === 0){ return; }
+  const matches = allIds.filter(id => id.startsWith(q) && id !== q).slice(0,6);
+  suggestList.innerHTML = matches.map(id=>`<button class="suggest-chip" data-id="${id}">${id}</button>`).join('');
+  suggestList.querySelectorAll('.suggest-chip').forEach(btn=>{
+    btn.addEventListener('click', ()=>{ idInput.value = btn.dataset.id; runSearch(); });
+  });
+}
+
+function recLabel(code){
+  if(code === '肉用'){
+    return { isBeef:true, main:'肉用交配', sub:'乳用精液ではなく肉用（交雑）を推奨' };
+  }
+  return { isBeef:false, main: code, sub:'乳用精液コード' };
+}
+
+let BEEF_THRESHOLDS = { parous: null, nulliparous: null };
+
+function getBeefThresholdFor(parity){
+  if(parity == null) return null;
+  return parity >= 1 ? BEEF_THRESHOLDS.parous : BEEF_THRESHOLDS.nulliparous;
+}
+
+function renderRecord(record){
+  const variants = byBase[record.id] || [record];
+  renderCard(record, variants);
+}
+
+function renderCard(active, variants){
+  let variantPicker = '';
+  if(variants.length > 1){
+    variantPicker = `<div class="variant-picker">` + variants.map(v=>{
+      const label = v.variant ? `産次${v.variant}想定` : (v.parity!=null ? `産次${v.parity}` : '記録');
+      const isActive = v === active;
+      return `<button class="variant-btn ${isActive?'active':''}" data-variant="${v.variant ?? ''}">${label}</button>`;
+    }).join('') + `</div>`;
+  }
+
+  const threshold = getBeefThresholdFor(active.parity);
+  const beefOverride = threshold != null && active.rankNum != null && active.rankNum <= threshold;
+  const beefReasonSub = `ランキング${active.rank} ≦ ${threshold}（${active.parity>=1?'経産牛':'未経産牛'}基準）による判定`;
+  const beefRec = { isBeef:true, main:'肉用精液', sub: beefReasonSub };
+  const r1 = beefOverride ? beefRec : recLabel(active.rec1);
+  const r2 = beefOverride ? beefRec : recLabel(active.rec2);
+  const r3 = beefOverride ? beefRec : recLabel(active.rec3);
+
+  const parityText = active.parity != null ? `産次 ${active.parity}` : '産次 不明';
+  const birthText = active.birth ? active.birth : '生年月日 不明';
+
+  const totalWithRank = CATTLE_DATASET.filter(r=>r.rankNum!=null).length;
+  const rankPct = active.rankNum != null ? Math.max(4, 100 - ((active.rankNum-1)/Math.max(1,(totalWithRank-1)))*100) : 0;
+
+  resultZone.innerHTML = `
+    ${variantPicker}
+    <div class="result-card">
+      <div class="eartag-band">
+        <div class="eartag">
+          <p class="eartag-label">牛番号 CATTLE No.</p>
+          <div class="eartag-id">${active.id}</div>
+          ${active.variant ? `<p class="eartag-variant">産次${active.variant} 想定データ</p>` : ''}
+        </div>
+        <div class="stat-row">
+          <div class="stat-pill"><div class="v">${active.rank ?? '—'}</div><div class="l">ランキング</div></div>
+          <div class="stat-pill"><div class="v">${active.parity ?? '—'}</div><div class="l">産次数</div></div>
+          <div class="stat-pill"><div class="v" style="font-size:13px;">${birthText}</div><div class="l">生年月日</div></div>
+        </div>
+      </div>
+      <div class="body-content">
+        <p class="section-title"><span class="num">✓</span>推奨精液（優先順）</p>
+        <div class="rec-list">
+          <div class="rec-item ${r1.isBeef?'beef':''}">
+            <div class="rec-rank">1</div>
+            <div class="rec-main">
+              <div class="rec-code ${r1.isBeef?'beef-label':''}">${r1.main}</div>
+              <div class="rec-sub">第一推奨・${r1.sub}</div>
+            </div>
+          </div>
+          <div class="rec-item ${r2.isBeef?'beef':''}">
+            <div class="rec-rank">2</div>
+            <div class="rec-main">
+              <div class="rec-code ${r2.isBeef?'beef-label':''}">${r2.main}</div>
+              <div class="rec-sub">第二推奨・${r2.sub}</div>
+            </div>
+          </div>
+          <div class="rec-item ${r3.isBeef?'beef':''}">
+            <div class="rec-rank">3</div>
+            <div class="rec-main">
+              <div class="rec-code ${r3.isBeef?'beef-label':''}">${r3.main}</div>
+              <div class="rec-sub">第三推奨・${r3.sub}</div>
+            </div>
+          </div>
+        </div>
+        <div class="rank-block">
+          <div class="rank-head">
+            <span class="rk-num">${active.rank ?? '—'}</span>
+            <span class="rk-total">農場内ランキング（全${totalWithRank}頭中）</span>
+          </div>
+          <div class="rank-bar-shell"><div class="rank-bar-fill" style="width:${rankPct}%"></div></div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  if(variants.length > 1){
+    resultZone.querySelectorAll('.variant-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const v = btn.dataset.variant || null;
+        const chosen = variants.find(x => (x.variant ?? '') === (v ?? ''));
+        renderCard(chosen, variants);
+      });
+    });
+  }
+}
+
+function renderNotFound(q){
+  resultZone.innerHTML = `
+    <div class="notfound">
+      <strong>「${q}」は登録されていません</strong>
+      <span>牛番号をご確認のうえ、再度入力してください</span>
+    </div>
+  `;
+}
+
+function runSearch(){
+  const q = idInput.value.trim();
+  suggestList.innerHTML = '';
+  if(q === ''){ return; }
+  const variants = byBase[q];
+  if(!variants){ renderNotFound(q); return; }
+  renderRecord(variants[0]);
+  saveRecent(q);
+}
+
+idInput.addEventListener('input', updateSuggestions);
+idInput.addEventListener('keydown', (e)=>{ if(e.key === 'Enter'){ runSearch(); } });
+searchBtn.addEventListener('click', runSearch);
+
+// ---- CSV import / shared dataset sync ----
+const updateToggle = document.getElementById('updateToggle');
+const updateBody = document.getElementById('updateBody');
+const chevIcon = document.getElementById('chevIcon');
+const csvFileInput = document.getElementById('csvFileInput');
+const updateStatus = document.getElementById('updateStatus');
+const updateSub = document.getElementById('updateSub');
+const footTotal = document.getElementById('footTotal');
+const footFilename = document.getElementById('footFilename');
+
+updateToggle.addEventListener('click', ()=>{
+  const isOpen = updateBody.classList.toggle('open');
+  chevIcon.classList.toggle('open', isOpen);
+});
+
+function decodeCsvBytes(buffer){
+  // Try UTF-8 first (fatal so mis-decoded Shift-JIS bytes throw); fall back to Shift-JIS.
+  try{
+    return new TextDecoder('utf-8', { fatal: true }).decode(buffer);
+  }catch(e){
+    return new TextDecoder('shift-jis').decode(buffer);
+  }
+}
+
+function parseCsvLine(line){
+  // Minimal CSV split supporting quoted fields.
+  const out = [];
+  let cur = '';
+  let inQuotes = false;
+  for(let i=0;i<line.length;i++){
+    const c = line[i];
+    if(inQuotes){
+      if(c === '"'){
+        if(line[i+1] === '"'){ cur += '"'; i++; }
+        else{ inQuotes = false; }
+      } else { cur += c; }
+    } else {
+      if(c === '"'){ inQuotes = true; }
+      else if(c === ','){ out.push(cur); cur = ''; }
+      else { cur += c; }
+    }
+  }
+  out.push(cur);
+  return out.map(s=>s.trim());
+}
+
+function parseCattleCsv(text){
+  const lines = text.split(/\r\n|\r|\n/).filter(l => l.trim().length > 0);
+  if(lines.length < 2) throw new Error('データ行が見つかりません');
+
+  const header = parseCsvLine(lines[0]);
+  // Expected columns by meaning, matched loosely by position (7 columns: ID, 生年月日, 産次数, 第一推奨, 第二推奨, 第三推奨, 農場内ランキング)
+  const records = [];
+  for(let i=1;i<lines.length;i++){
+    const cols = parseCsvLine(lines[i]);
+    if(cols.length < 7) continue;
+    const rawId = cols[0].trim();
+    if(!rawId) continue;
+    const m = rawId.match(/^(\d+)(?:\((\d+)\))?$/);
+    const baseId = m ? m[1] : rawId;
+    const variant = (m && m[2] !== undefined) ? m[2] : null;
+
+    let birth = cols[1].trim();
+    if(birth === '-' || birth === '#N/A' || birth === '') birth = null;
+
+    let parity = cols[2].trim();
+    parity = (parity === '#N/A' || parity === '') ? null : parseInt(parity, 10);
+    if(Number.isNaN(parity)) parity = null;
+
+    const rec1 = cols[3].trim();
+    const rec2 = cols[4].trim();
+    const rec3 = cols[5].trim();
+    const rankRaw = cols[6].trim();
+    const rm = rankRaw.match(/^R(\d+)$/);
+    const rankNum = rm ? parseInt(rm[1],10) : null;
+
+    records.push({ id: baseId, variant, birth, parity, rec1, rec2, rec3, rank: rankRaw, rankNum });
+  }
+  if(records.length === 0) throw new Error('有効なデータが1件も読み取れませんでした');
+  return records;
+}
+
+function applyDataset(records, meta){
+  CATTLE_DATASET = records;
+  rebuildIndex();
+  footTotal.textContent = records.length;
+  if(meta && meta.filename) footFilename.textContent = meta.filename;
+  if(updateSub){
+    const when = meta && meta.updatedAt ? new Date(meta.updatedAt).toLocaleString('ja-JP') : '';
+    updateSub.textContent = `最終更新: ${when}（${records.length}頭）`;
+  }
+}
+
+async function loadSharedDataset(){
+  try{
+    const res = await window.storage.get('cattle-dataset', true);
+    if(res && res.value){
+      const parsed = JSON.parse(res.value);
+      if(parsed && Array.isArray(parsed.records) && parsed.records.length > 0){
+        applyDataset(parsed.records, { filename: parsed.filename, updatedAt: parsed.updatedAt });
+      }
+    }
+  }catch(e){ /* no shared dataset yet, keep built-in data */ }
+}
+
+csvFileInput.addEventListener('change', async (e)=>{
+  const file = e.target.files[0];
+  if(!file) return;
+  updateStatus.className = 'update-status';
+  updateStatus.textContent = '読み込み中…';
+  try{
+    const buffer = await file.arrayBuffer();
+    const text = decodeCsvBytes(buffer);
+    const records = parseCattleCsv(text);
+    const meta = { filename: file.name, updatedAt: Date.now() };
+    applyDataset(records, meta);
+
+    try{
+      await window.storage.set('cattle-dataset', JSON.stringify({ records, filename: meta.filename, updatedAt: meta.updatedAt }), true);
+      updateStatus.className = 'update-status ok';
+      updateStatus.textContent = `✓ ${records.length}頭のデータを更新しました（スタッフ全員に共有されます）`;
+    }catch(storageErr){
+      console.error('shared storage save failed', storageErr);
+      updateStatus.className = 'update-status ok';
+      updateStatus.textContent = `✓ ${records.length}頭を読み込みました（この端末のみ反映・共有保存には失敗）`;
+    }
+
+    resultZone.innerHTML = `
+      <div class="empty-state">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <p>データを更新しました。牛番号を入力して検索してください。</p>
+      </div>
+    `;
+  }catch(err){
+    console.error(err);
+    updateStatus.className = 'update-status err';
+    updateStatus.textContent = `読み込みに失敗しました: ${err.message || err}`;
+  }
+  csvFileInput.value = '';
+});
+
+loadSharedDataset();
+loadRecent();
+
+// ---- beef semen ranking threshold ----
+const threshToggle = document.getElementById('threshToggle');
+const threshBody = document.getElementById('threshBody');
+const threshChevIcon = document.getElementById('threshChevIcon');
+const threshParousInput = document.getElementById('threshParous');
+const threshNulliparousInput = document.getElementById('threshNulliparous');
+const threshSaveNote = document.getElementById('threshSaveNote');
+const threshSub = document.getElementById('threshSub');
+
+threshToggle.addEventListener('click', ()=>{
+  const isOpen = threshBody.classList.toggle('open');
+  threshChevIcon.classList.toggle('open', isOpen);
+});
+
+function updateThreshSub(){
+  const p = BEEF_THRESHOLDS.parous;
+  const n = BEEF_THRESHOLDS.nulliparous;
+  if(p == null && n == null){
+    threshSub.textContent = '未設定';
+  } else {
+    threshSub.textContent = `経産R${p ?? '-'}以下・未経産R${n ?? '-'}以下`;
+  }
+}
+
+async function loadBeefThresholds(){
+  try{
+    const res = await window.storage.get('beef-semen-thresholds', true);
+    if(res && res.value){
+      const parsed = JSON.parse(res.value);
+      BEEF_THRESHOLDS = {
+        parous: (typeof parsed.parous === 'number') ? parsed.parous : null,
+        nulliparous: (typeof parsed.nulliparous === 'number') ? parsed.nulliparous : null
+      };
+      if(BEEF_THRESHOLDS.parous != null) threshParousInput.value = BEEF_THRESHOLDS.parous;
+      if(BEEF_THRESHOLDS.nulliparous != null) threshNulliparousInput.value = BEEF_THRESHOLDS.nulliparous;
+      updateThreshSub();
+    }
+  }catch(e){ /* not set yet */ }
+}
+
+let threshSaveTimer = null;
+function scheduleThreshSave(){
+  const pVal = threshParousInput.value.trim();
+  const nVal = threshNulliparousInput.value.trim();
+  BEEF_THRESHOLDS = {
+    parous: pVal === '' ? null : parseInt(pVal, 10),
+    nulliparous: nVal === '' ? null : parseInt(nVal, 10)
+  };
+  updateThreshSub();
+
+  clearTimeout(threshSaveTimer);
+  threshSaveTimer = setTimeout(async ()=>{
+    try{
+      await window.storage.set('beef-semen-thresholds', JSON.stringify(BEEF_THRESHOLDS), true);
+      threshSaveNote.className = 'thresh-save-note ok';
+      threshSaveNote.textContent = '✓ 保存しました（スタッフ全員に共有されます）';
+    }catch(e){
+      threshSaveNote.className = 'thresh-save-note';
+      threshSaveNote.textContent = '保存に失敗しました';
+    }
+  }, 500);
+
+  // Re-render current result if one is showing, so the change is visible immediately.
+  const currentId = idInput.value.trim();
+  if(currentId && byBase[currentId]){
+    renderRecord(byBase[currentId][0]);
+  }
+}
+
+threshParousInput.addEventListener('input', scheduleThreshSave);
+threshNulliparousInput.addEventListener('input', scheduleThreshSave);
+
+loadBeefThresholds();
+</script>
+</body>
+</html>
